@@ -2,34 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>SORNISITH</title>
-<meta name="description" content="Go modules and projects by SORNISITH.">
-<style>
-body{margin:0;background:#f2f2f2;color:#222;font:14px/1.6 Iosevka,ui-monospace,Menlo,Consolas,monospace}
-header{background:#1f2d3d;border-bottom:3px solid #3b6ea5;color:#fff;padding:12px 18px;font-size:17px;font-weight:bold}
-main{max-width:860px;margin:0 auto;padding:18px}
-h1{font-size:18px;margin:0 0 6px}
-p{margin:0 0 16px}
-table{width:100%;border-collapse:collapse;background:#fff}
-th,td{padding:8px 10px;border:1px solid #dcdcdc;text-align:left;vertical-align:top}
-th{background:#e9e9e9}
-a{color:#1f5fa8}
-a:focus-visible{outline:2px solid #4a90d9}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nz Dev | Free Go modules and app templates</title>
+<meta name="description" content="Free Go modules for login, payments, files, booking and more, with docs and ready app templates.">
+<link rel="canonical" href="https://sornisith.github.io/">
+<meta property="og:title" content="Free Go modules and app templates">
+<meta property="og:description" content="Login, payments, files, booking and more. Take only the parts you need.">
+<meta property="og:url" content="https://sornisith.github.io/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://sornisith.github.io/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preload" href="latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header>SORNISITH</header>
+<header><a class="name" href="/"><img src="logo.svg" alt="" width="34" height="34">Nz Dev</a>
+<nav aria-label="Parts of this page"><a href="#open">Links</a><a href="#modules">Modules</a><a href="#apps">Apps</a><a class="ask" href="/support-me/">Support me</a></nav></header>
 <main>
-<h1>Projects</h1>
-<p>My own website will be here soon.</p>
-<table>
-<thead><tr><th>Name</th><th>What it is</th></tr></thead>
-<tbody>
-<tr><td><a href="/nz-modules/">NZ G0-MODULE</a></td><td>Go modules for building MVPs: login, permissions, database, error pages and docs.</td></tr>
-<tr><td><a href="https://github.com/SORNISITH">GitHub</a></td><td>All public code.</td></tr>
-</tbody>
-</table>
+<div class="top"><div><h1>Build your Go app from ready parts</h1>
+<p>Login, payments, files, booking and more. Every part is its own free module: take the ones you need and leave the rest.</p>
+<p class="row"><a class="btn" href="/nz-modules/">See all modules</a><a class="btn second" href="https://github.com/SORNISITH/starter-app">Start a new app</a></p></div>
+<pre tabindex="0" aria-label="Example"><b>go get github.com/SORNISITH/error-ui</b>
+
+r := gin.Default()
+err := errorui.New(errorui.Config{
+	Router: r,
+	Brand:  "My app",
+}).Init()</pre></div>
+<section id="open"><h2><a href="#open">Links</a></h2><p>Open them, or share the address.</p><ul class="rows"><li><a href="/nz-modules/">All modules</a><span>Docs, versions and a drawing of every module.</span><code>sornisith.github.io/nz-modules/</code></li><li><a href="/nz-modules/draw/">Draw your app</a><span>Put boxes and lines together and download the plan. No account.</span><code>sornisith.github.io/nz-modules/draw/</code></li><li><a href="/support-me/">Support me</a><span>KHQR, PayPal or crypto, if my code saved you time.</span><code>sornisith.github.io/support-me/</code></li><li><a href="https://github.com/SORNISITH">GitHub</a><span>All public code, questions and bug reports.</span><code>github.com/SORNISITH</code></li></ul></section>
+<section id="modules"><h2><a href="#modules">Modules</a></h2><p>MIT license, free for your work and your customers. Click a name for the docs, or click a group title to get a link to it.</p>
+<div class="groups">
+<section class="group" id="start"><h3><a href="#start">Start and database</a></h3><ul><li><a href="/nz-modules/modules/app-kit/">app-kit</a> The start of every app: login, database, files, jobs</li><li><a href="/nz-modules/modules/db-connector/">db-connector</a> One database connection</li><li><a href="/nz-modules/modules/db-table/">db-table</a> Tables from Go structs</li><li><a href="/nz-modules/modules/search-api/">search-api</a> Fast search in your own tables</li><li><a href="/nz-modules/modules/import-api/">import-api</a> Lists from Excel, CSV and phone contacts</li></ul></section>
+<section class="group" id="login"><h3><a href="#login">Login and users</a></h3><ul><li><a href="/nz-modules/modules/auth-api/">auth-api</a> Login and accounts</li><li><a href="/nz-modules/modules/auth-ui/">auth-ui</a> Login pages</li><li><a href="/nz-modules/modules/auth-perm/">auth-perm</a> Roles and permissions</li><li><a href="/nz-modules/modules/auth-perm-ui/">auth-perm-ui</a> Users and roles page</li><li><a href="/nz-modules/modules/phone-api/">phone-api</a> Login with a phone number, without SMS</li><li><a href="/nz-modules/modules/user-api/">user-api</a> Names, phones and details of users</li><li><a href="/nz-modules/modules/user-ui/">user-ui</a> Profile page and user list</li><li><a href="/nz-modules/modules/address-api/">address-api</a> Saved addresses of users</li></ul></section>
+<section class="group" id="payment"><h3><a href="#payment">Payment and shop</a></h3><ul><li><a href="/nz-modules/modules/pay-api/">pay-api</a> Payments</li><li><a href="/nz-modules/modules/pay-ui/">pay-ui</a> Plans page</li><li><a href="/nz-modules/modules/khqr-api/">khqr-api</a> KHQR payments into your own bank account</li><li><a href="/nz-modules/modules/invoice-api/">invoice-api</a> Invoices and receipts as PDF</li><li><a href="/nz-modules/modules/coupon-api/">coupon-api</a> Discount codes with an end date and a limit</li><li><a href="/nz-modules/modules/ecommerce-ui/">ecommerce-ui</a> Shop pages</li></ul></section>
+<section class="group" id="messages"><h3><a href="#messages">Messages</a></h3><ul><li><a href="/nz-modules/modules/mail-api/">mail-api</a> Send emails from a Go app</li><li><a href="/nz-modules/modules/notify-api/">notify-api</a> Bell, Telegram and email</li><li><a href="/nz-modules/modules/telegram-api/">telegram-api</a> One Telegram bot for the whole app</li><li><a href="/nz-modules/modules/live-api/">live-api</a> Live events for open pages</li><li><a href="/nz-modules/modules/comment-api/">comment-api</a> Comments and reviews</li><li><a href="/nz-modules/modules/comment-ui/">comment-ui</a> Comments and stars for any page</li><li><a href="/nz-modules/modules/contact-api/">contact-api</a> Contact form with an inbox</li><li><a href="/nz-modules/modules/newsletter-api/">newsletter-api</a> Newsletter with confirmed emails</li></ul></section>
+<section class="group" id="files"><h3><a href="#files">Files and design</a></h3><ul><li><a href="/nz-modules/modules/file-api/">file-api</a> File uploads</li><li><a href="/nz-modules/modules/file-ui/">file-ui</a> Upload page</li><li><a href="/nz-modules/modules/pdf-engine/">pdf-engine</a> PDF viewer</li><li><a href="/nz-modules/modules/card-design-api/">card-design-api</a> Cards that people design by themselves</li><li><a href="/nz-modules/modules/card-design-ui/">card-design-ui</a> Card editor that works on phones</li></ul></section>
+<section class="group" id="business"><h3><a href="#business">Ready for a business</a></h3><ul><li><a href="/nz-modules/modules/booking-api/">booking-api</a> Appointments for a salon, clinic or repair shop</li><li><a href="/nz-modules/modules/booking-ui/">booking-ui</a> Booking page and plan of the day</li><li><a href="/nz-modules/modules/repair-api/">repair-api</a> Warranty and repairs for a shop</li><li><a href="/nz-modules/modules/repair-ui/">repair-ui</a> Pages for customers and the repair shop</li><li><a href="/nz-modules/modules/print-api/">print-api</a> Orders for a print shop</li><li><a href="/nz-modules/modules/print-ui/">print-ui</a> Order page with price and preview</li><li><a href="/nz-modules/modules/ride-api/">ride-api</a> Book rides like in a taxi app</li><li><a href="/nz-modules/modules/ride-ui/">ride-ui</a> Map pages for riders and drivers</li><li><a href="/nz-modules/modules/pcbuild-api/">pcbuild-api</a> Checks that PC parts fit together</li><li><a href="/nz-modules/modules/pcbuild-ui/">pcbuild-ui</a> PC builder that shows what fits</li><li><a href="/nz-modules/modules/invite-engine/">invite-engine</a> Backend for online invitations</li></ul></section>
+<section class="group" id="look"><h3><a href="#look">Look and language</a></h3><ul><li><a href="/nz-modules/modules/theme-ui/">theme-ui</a> One theme for all UI modules</li><li><a href="/nz-modules/modules/layout-ui/">layout-ui</a> Many UIs on one page</li><li><a href="/nz-modules/modules/layout-module-app/">layout-module-app</a> Drag and drop layout editor</li><li><a href="/nz-modules/modules/error-ui/">error-ui</a> Error pages</li><li><a href="/nz-modules/modules/lang-api/">lang-api</a> Khmer, English and other languages</li></ul></section>
+<section class="group" id="safety"><h3><a href="#safety">Safety and work</a></h3><ul><li><a href="/nz-modules/modules/guard-api/">guard-api</a> Request limits and security headers</li><li><a href="/nz-modules/modules/audit-api/">audit-api</a> Who did what, and when</li><li><a href="/nz-modules/modules/backup-api/">backup-api</a> Database backups with one line</li><li><a href="/nz-modules/modules/job-api/">job-api</a> Background jobs</li><li><a href="/nz-modules/modules/md-engine/">md-engine</a> Shows the docs of your modules</li></ul></section>
+</div></section>
+<section id="apps"><h2><a href="#apps">Full apps to start from</a></h2><p>Free to use and change, but not to sell (PolyForm Noncommercial).</p><ul class="rows"><li><a href="https://github.com/SORNISITH/starter-app">starter-app</a><span>An empty app with login and database, ready for your idea.</span><code>github.com/SORNISITH/starter-app</code></li><li><a href="https://github.com/SORNISITH/blog-app">blog-app</a><span>A blog with an editor and comments.</span><code>github.com/SORNISITH/blog-app</code></li><li><a href="https://github.com/SORNISITH/portfolio-app">portfolio-app</a><span>A website for your own work.</span><code>github.com/SORNISITH/portfolio-app</code></li><li><a href="https://github.com/SORNISITH/invite-app">invite-app</a><span>Wedding and party invitations with a card designer and guest list.</span><code>github.com/SORNISITH/invite-app</code></li></ul></section>
+<section id="more"><h2><a href="#more">Other code</a></h2><p>Not part of the modules, but maybe useful.</p><ul class="rows"><li><a href="https://github.com/SORNISITH/cambodia_chess">cambodia_chess</a><span>Khmer chess, written in C.</span><code>github.com/SORNISITH/cambodia_chess</code></li><li><a href="https://github.com/SORNISITH/learn_go">learn_go</a><span>Small Go programs from my first steps.</span><code>github.com/SORNISITH/learn_go</code></li><li><a href="https://github.com/SORNISITH/dotfiles">dotfiles</a><span>My Linux setup: tmux, fish, kitty, yazi.</span><code>github.com/SORNISITH/dotfiles</code></li><li><a href="https://github.com/SORNISITH/my_emacs">my_emacs</a><span>My Emacs setup, file by file.</span><code>github.com/SORNISITH/my_emacs</code></li></ul></section>
 </main>
+<footer><b>Nz Dev</b><span>Phnom Penh, Cambodia</span><a href="https://github.com/SORNISITH">GitHub</a></footer>
 </body>
 </html>
