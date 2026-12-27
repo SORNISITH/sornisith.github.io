@@ -11,7 +11,7 @@ a{color:var(--link);text-underline-offset:.2em}:focus-visible{outline:3px solid 
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}h1,h2,h3{line-height:1.15;text-wrap:balance}
 header,.top,main>section,footer{padding-inline:max(1.25rem,50vw - 36rem)}
 header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:2.25rem;height:5.2rem;font-size:min(1.38rem,5.4vw);background:#e6effb;border-bottom:3px solid var(--orange)}
-header a{color:var(--ink);text-decoration:none}header a:hover{text-decoration:underline}.name{display:flex;margin-right:auto;white-space:nowrap;font-size:1.18em;font-weight:700}.name b{color:#a83a05}
+header a{color:var(--ink);text-decoration:none}header a:hover{text-decoration:underline}.name{margin-right:auto;font-size:1.18em;font-weight:700}.name b{color:#a83a05}
 .top{display:grid;gap:2.5rem 3rem;align-items:center;margin-top:-5.2rem;padding-block:calc(5.2rem + clamp(2rem,5vw,4rem)) clamp(2.5rem,6vw,5rem);color:#3c4957;background:var(--soft);overflow:clip;border-bottom:1px solid var(--line)}
 h1{max-width:12ch;color:var(--nav);font-size:clamp(2.75rem,6.2vw,4.75rem);letter-spacing:-.02em}.top p{max-width:32rem;margin-top:1.25rem;font-size:1.25rem;line-height:1.5}
 .row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}.btn{padding:.7rem 1.4rem;font-weight:700;text-decoration:none;color:#14202c;background:var(--orange);border:2px solid var(--orange)}.btn:hover{background:#ff8a4c}.second{color:var(--ink);background:#fff;border-color:#b9c3cf}.second:hover{background:#e6ecf3}
@@ -25,7 +25,7 @@ main>section{padding-block:clamp(2.5rem,6vw,4.5rem);border-bottom:1px solid var(
 pre{flex:1;margin:0;padding:1rem 1.1rem;overflow-x:auto;color:#dfe7f0;background:var(--nav);border-left:4px solid var(--orange);font:inherit;font-size:.95rem;tab-size:2}
 .rows{margin-top:1.75rem}.rows li{display:grid;gap:.1rem 2rem;padding:.8rem 0;border-top:1px solid var(--line)}.rows a{font-weight:700;font-size:1.15rem}
 .groups{display:grid;gap:2rem 2.5rem;margin-top:2rem}.group h3{padding-bottom:.5rem;border-bottom:2px solid var(--ink);font-size:1.1rem}.group:target h3{border-color:var(--orange)}.group ul{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;padding-top:.6rem}.group li a{display:inline-block;padding:.15rem 0;text-decoration:none}.group li a:hover{text-decoration:underline}
-footer{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;padding-block:2rem;color:#dfe7f0;background:var(--nav)}footer a{color:#fff}footer span{margin-right:auto}
+footer{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;padding-block:2rem;color:#dfe7f0;background:var(--nav)}footer a{color:#fff}footer>span{margin-right:auto}footer>div{flex:1 0 100%;color:#aebccb}
 @media(min-width:44rem){.groups{grid-template-columns:repeat(2,minmax(0,1fr))}.rows li{grid-template-columns:12rem 1fr;align-items:baseline}}
 @media(min-width:60rem){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.groups{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:44rem){header{gap:.8rem;white-space:nowrap}header .far{display:none}}
@@ -42,7 +42,7 @@ footer{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;padding-block:2rem;color:#d
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
 <body>
-<header><span class="name"><a href="/" data-official>NZ <b>DEV</b></a></span><a href="#modules">Modules</a><a class="far" href="#try">Demos</a><a class="far" href="#apps">Apps</a><a href="/support-me/">Support me</a></header>
+<header><a class="name" href="/">NZ <b>DEV</b></a><a href="#modules">Modules</a><a class="far" href="#try">Demos</a><a class="far" href="#apps">Apps</a><a href="/support-me/">Support me</a></header>
 <div class="top"><div><h1>Build your Go app from ready parts</h1>
 <p>Every app needs a login, payments, file uploads and emails. Take the parts you need, and spend your time on your own idea.</p>
 <p class="row"><a class="btn" href="/nz-modules/">See all modules</a><a class="btn second" href="https://github.com/SORNISITH/starter-app">Start a new app</a></p></div>
@@ -107,7 +107,7 @@ footer{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;padding-block:2rem;color:#d
 <li><a href="https://github.com/SORNISITH/invite-app">invite-app</a><span>Wedding and party invitations with a card designer and guest list.</span></li>
 </ul></section>
 </main>
-<footer><span>Nz Dev, Phnom Penh, Cambodia</span><a href="https://github.com/SORNISITH">GitHub</a><a href="/nz-modules/faq/">FAQ</a><a href="/support-me/">Support me</a></footer>
+<footer><span>Nz Dev, Phnom Penh, Cambodia</span><a href="https://github.com/SORNISITH">GitHub</a><a href="/nz-modules/faq/">FAQ</a><a href="/support-me/">Support me</a><div data-signed></div></footer>
 <script src="pages.js" defer></script>
 <script src="official.js" defer></script>
 </body>

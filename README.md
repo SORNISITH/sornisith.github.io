@@ -24,7 +24,7 @@ git add -A && git commit -m "update page" && git push
 
 ## Official
 
-The green mark next to the logo means: this address is in the list that SORNISITH signed.
+The green mark in the footer, or beside the title, means: this address is in the list that SORNISITH signed.
 
 | Website | Checked with |
 | --- | --- |
