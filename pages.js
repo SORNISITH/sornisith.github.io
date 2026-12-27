@@ -19,10 +19,12 @@ const cells = [...hive.querySelectorAll('a')].map(link => {
 });
 let seen = true, last;
 new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }).observe(hive);
-setInterval(() => {
+function swap() {
   if (!seen || document.hidden || still.matches || hive.matches(':hover, :focus-within')) return;
   const pairs = cells.flatMap((a, i) => cells.slice(i + 1).filter(b => Math.hypot(a.now.x - b.now.x, a.now.y - b.now.y) < 120).map(b => [a, b])).filter(pair => !last || !pair.some(c => last.includes(c)));
   last = pairs[Math.floor(Math.random() * pairs.length)];
   [last[0].now, last[1].now] = [last[1].now, last[0].now];
   for (const { link, home, now } of last) link.style.translate = `${now.x - home.x}px ${now.y - home.y}px`;
-}, 1800);
+}
+setTimeout(swap, 800);
+setInterval(swap, 2600);
