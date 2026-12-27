@@ -5,8 +5,8 @@ fetch('https://api.github.com/users/SORNISITH/repos?per_page=100&sort=created').
   for (const repo of repos) {
     const url = new URL('/' + repo.name + '/', 'https://sornisith.github.io').href;
     if (!repo.has_pages || repo.fork || repo.archived || repo.name === 'sornisith.github.io' || known.has(url)) continue;
-    const row = document.createElement('li'), link = document.createElement('a'), text = document.createElement('span'), address = document.createElement('code');
-    link.href = url; link.textContent = repo.name; text.textContent = repo.description || ''; address.textContent = url.slice(8);
-    row.append(link, text, address); list.append(row);
+    const row = document.createElement('li'), link = document.createElement('a'), text = document.createElement('span');
+    link.href = url; link.textContent = repo.name; text.textContent = repo.description || '';
+    row.append(link, text); list.append(row);
   }
 }).catch(() => {});
