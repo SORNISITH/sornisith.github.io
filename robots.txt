@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sornisith.github.io/sitemap.xml
+Sitemap: https://sornisith.github.io/nz-modules/sitemap.xml
