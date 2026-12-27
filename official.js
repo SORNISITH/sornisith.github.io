@@ -19,6 +19,7 @@ const signed = {"text":"{\"kind\":\"official websites\",\"official\":[\"https://
   // beside the title: the support page, and the editors that fill the screen
   if (/^\/support-me\/|\/(layout-dev|studio|settings-dev)$/.test(location.pathname)) { mark.style.margin = '0 .6rem'; document.querySelector('header h1, h1')?.append(mark); return; }
   let place = document.querySelector('[data-signed]');
+  if (place?.dataset.signed === 'small') { place.style.marginLeft = 'auto'; place.append(mark); return; }
   if (!place) document.body.append(place = document.createElement('footer'));
   const text = document.createElement('span'), code = document.createElement('code');
   code.textContent = print;
