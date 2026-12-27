@@ -1,6 +1,6 @@
 # sornisith.github.io: personal website
 
-The page at https://sornisith.github.io/: links, modules, app templates and other code. Every push to `main` updates it.
+The page at https://sornisith.github.io/: links, modules and app templates. Every push to `main` updates it.
 
 ## Change the page
 
