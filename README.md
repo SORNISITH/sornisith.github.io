@@ -6,8 +6,7 @@ The page at https://sornisith.github.io/: links, modules, app templates and othe
 
 | File | Content |
 | --- | --- |
-| `index.html` | texts and links; a new module is one `<li>` line |
-| `site.css` | colors and layout |
+| `index.html` | texts, links, colors and layout; a new module is one `<li>` line |
 | `pages.js` | adds new public repos with a page to "Links"; the text is the repo description |
 | `sitemap.xml` | addresses for search engines; a new page here is one `<url>` line |
 | `robots.txt` | the sitemaps of all sites under this address |
