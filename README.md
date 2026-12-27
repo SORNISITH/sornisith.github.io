@@ -21,3 +21,22 @@ git add -A && git commit -m "update page" && git push
 ```
 
 - Font: Iosevka, small version inside `index.html`, license in `FONT-LICENSE`.
+
+## Official
+
+The green mark next to the logo means: this address is in the list that SORNISITH signed.
+
+| Website | Checked with |
+| --- | --- |
+| `sornisith.github.io/`, `/nz-modules/`, `/layout-demo/`, `/layout-editor/`, `/support-me/` | `official.js`, one signed list |
+| `/nzkey-flash/`, `/nzkey-vault/` | their own signature for every file |
+
+```bash
+node sign.mjs verify          # checks the signature, here and online
+node sign.mjs sign KEY.pem    # owner only: after a change of the list in sign.mjs
+```
+
+- Key (SHA-256): `4dbad5e6 25b33ca9 aa992028 198d2abc 8fc4e6ab e8558e03 80d63a85 d5fef3b1`, the same as NzKey Flash and NzKey Vault.
+- A mark alone is no proof, a fake page can draw it: always check the address bar.
+- The list signs addresses, not the content of the pages.
+- The private key is never on GitHub.
