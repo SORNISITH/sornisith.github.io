@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-*{box-sizing:border-box}html{scroll-padding-top:4.5rem}
+*{box-sizing:border-box}html{scroll-padding-top:5.7rem}
 :root{color-scheme:light;--nav:#1f2d3d;--blue:#8fb8e8;--orange:#f47230;--ink:#1c2733;--muted:#566270;--line:#d5d9de;--soft:#f3f6fa;--link:#1f5fa8}
 body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 Iosevka,ui-monospace,Menlo,Consolas,monospace}
 a{color:var(--link);text-underline-offset:.2em}:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}h1,h2,h3{line-height:1.15;text-wrap:balance}
 header,.top,main>section,footer{padding-inline:max(1.25rem,50vw - 36rem)}
-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:1.75rem;height:4rem;background:var(--soft)}
-header a{color:var(--ink);text-decoration:none}header a:hover{text-decoration:underline}.name{margin-right:auto;font-size:1.25rem;font-weight:700}.name b{color:#c2480c}
-.top{display:grid;gap:2.5rem 3rem;align-items:center;padding-block:clamp(2rem,5vw,4rem) clamp(2.5rem,6vw,5rem);color:#3c4957;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='180'%3E%3Cpath d='M52 0v30L0 60v60l52 30v30M52 30l52 30v60l-52 30' fill='none' stroke='%23dfe6ee' stroke-width='1.5'/%3E%3C/svg%3E") 50% 50%;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:2.25rem;height:5.2rem;font-size:min(1.38rem,5.4vw);background:var(--soft)}
+header a{color:var(--ink);text-decoration:none}header a:hover{text-decoration:underline}.name{margin-right:auto;font-size:1.18em;font-weight:700}.name b{color:#c2480c}
+.top{display:grid;gap:2.5rem 3rem;align-items:center;margin-top:-5.2rem;padding-block:calc(5.2rem + clamp(2rem,5vw,4rem)) clamp(2.5rem,6vw,5rem);color:#3c4957;background:var(--soft);overflow:clip;border-bottom:1px solid var(--line)}
 h1{max-width:12ch;color:var(--nav);font-size:clamp(2.75rem,6.2vw,4.75rem);letter-spacing:-.02em}.top p{max-width:32rem;margin-top:1.25rem;font-size:1.25rem;line-height:1.5}
 .row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}.btn{padding:.7rem 1.4rem;font-weight:700;text-decoration:none;color:#14202c;background:var(--orange);border:2px solid var(--orange)}.btn:hover{background:#ff8a4c}.second{color:var(--ink);background:#fff;border-color:#b9c3cf}.second:hover{background:#e6ecf3}
-.hive{display:block;width:100%;max-width:36rem;margin:auto;overflow:visible}.hive path{stroke-width:2;transition:fill .15s}.hive text{font-size:20px;font-weight:700;text-anchor:middle;fill:var(--ink)}.hive a{text-decoration:none}
+.hive{display:block;width:100%;max-width:36rem;margin:auto;overflow:visible}.hive path{stroke-width:2;transition:fill .15s}.hive text{font-size:20px;font-weight:700;text-anchor:middle;fill:var(--ink)}.hive a{text-decoration:none}.hive .empty{fill:url(#empty);pointer-events:none}.hive pattern path{fill:none;stroke:#e5ebf2}.top>div{position:relative;z-index:1}
 .ui path{fill:#e2f4f1;stroke:#74b8af}.api path{fill:#e6effb;stroke:#86a9d8}.core path{fill:#e3e7ed;stroke:#8493a5}.go path{fill:#fdf5dc;stroke:#d3b560}.you path{fill:var(--orange);stroke:var(--soft);stroke-width:8!important}.you text{fill:#14202c;font-size:29px!important}
 .hive a:is(:hover,:focus-visible) path{fill:var(--nav)}.hive a:is(:hover,:focus-visible) text{fill:#fff}.hive a:focus-visible{outline:none}.hive a:focus-visible path{stroke:var(--orange);stroke-width:5}
 @media(prefers-reduced-motion:no-preference){.d1,.d2{animation:join .5s ease-out backwards}.d1{animation-delay:.1s}.d2{animation-delay:.25s}@keyframes join{from{opacity:0;translate:0 14px}}}
+@supports(animation-timeline:scroll()){header{animation:solid linear both;animation-timeline:scroll();animation-range:0 3rem}@keyframes solid{from{background:transparent}}}
 main>section{padding-block:clamp(2.5rem,6vw,4.5rem);border-bottom:1px solid var(--line)}h2{font-size:clamp(1.6rem,3vw,2.1rem)}h2 a,h3 a{color:inherit;text-decoration:none}:is(h2,h3) a:hover{text-decoration:underline}main>section>p{max-width:42rem;margin-top:.6rem;color:var(--muted)}
 .steps{display:grid;gap:1.5rem;margin-top:2rem}.steps li{display:flex;flex-direction:column;min-width:0}.steps h3{font-size:1.2rem}.steps p{margin:.35rem 0 1rem;color:var(--muted)}
 pre{flex:1;margin:0;padding:1rem 1.1rem;overflow-x:auto;color:#dfe7f0;background:var(--nav);border-left:4px solid var(--orange);font:inherit;font-size:.95rem;tab-size:2}
@@ -46,6 +47,7 @@ footer{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;padding-block:2rem;color:#d
 <p>Every app needs a login, payments, file uploads and emails. Take the parts you need, and spend your time on your own idea.</p>
 <p class="row"><a class="btn" href="/nz-modules/">See all modules</a><a class="btn second" href="https://github.com/SORNISITH/starter-app">Start a new app</a></p></div>
 <svg class="hive" viewBox="0 0 560 516" role="group" aria-label="An app as a honeycomb: pages on top, then services, the core, and Go at the bottom. Your new module is in the middle.">
+<defs><pattern id="empty" patternUnits="userSpaceOnUse" x="279.81" y="257.92" width="111.92" height="193.92"><path d="M0.00 -60.00L51.96 -30.00L51.96 30.00L0.00 60.00L-51.96 30.00L-51.96 -30.00zM111.92 -60.00L163.88 -30.00L163.88 30.00L111.92 60.00L59.96 30.00L59.96 -30.00zM55.96 36.96L107.92 66.96L107.92 126.96L55.96 156.96L4.00 126.96L4.00 66.96zM0.00 133.92L51.96 163.92L51.96 223.92L0.00 253.92L-51.96 223.92L-51.96 163.92zM111.92 133.92L163.88 163.92L163.88 223.92L111.92 253.92L59.96 223.92L59.96 163.92z"/></pattern></defs><rect class="empty" x="-4000" y="-2000" width="8000" height="4000"/>
 <a class="ui d2" href="/nz-modules/modules/auth-ui/"><path d="M167.9 4.0L219.8 34.0L219.8 94.0L167.9 124.0L115.9 94.0L115.9 34.0z"/><text x="167.9" y="70.0">Login</text></a>
 <a class="ui d2" href="/nz-modules/modules/storefront-ui/"><path d="M279.8 4.0L331.8 34.0L331.8 94.0L279.8 124.0L227.8 94.0L227.8 34.0z"/><text x="279.8" y="70.0">Shop</text></a>
 <a class="ui d2" href="/nz-modules/modules/booking-ui/"><path d="M391.7 4.0L443.7 34.0L443.7 94.0L391.7 124.0L339.8 94.0L339.8 34.0z"/><text x="391.7" y="70.0">Booking</text></a>
