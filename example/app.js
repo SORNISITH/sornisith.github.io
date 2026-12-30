@@ -22,92 +22,6 @@
     }
   }
 
-  const STATIC_DEMOS = {
-    "user-ui": { title: "User profile", columns: ["Name", "Contact", "Status"], rows: [["Dara Sok", "dara@example.com", "Active"], ["Sophea Chan", "sophea@example.com", "Active"]] },
-    "auth-ui": { title: "Accounts", columns: ["User", "Email", "Status"], rows: [["Dara Sok", "dara@example.com", "Signed in"], ["Sophea Chan", "sophea@example.com", "Email verified"]] },
-    "auth-api": { title: "Accounts", columns: ["User", "Email", "Status"], rows: [["Dara Sok", "dara@example.com", "Signed in"], ["Sophea Chan", "sophea@example.com", "Email verified"]] },
-    "auth-perm": { title: "Roles and permissions", columns: ["Role", "Access", "Status"], rows: [["root", "All settings", "Protected"], ["admin", "Manage users", "Active"], ["user", "Own records", "Active"]] },
-    "auth-perm-ui": { title: "Roles and permissions", columns: ["Role", "Access", "Status"], rows: [["root", "All settings", "Protected"], ["admin", "Manage users", "Active"], ["user", "Own records", "Active"]] },
-    "storefront-ui": { title: "Shop products", columns: ["Product", "Price", "Availability"], rows: [["Palm sugar", "$4.00", "In stock"], ["Iced coffee", "$3.50", "In stock"], ["Kampot pepper", "$8.00", "Low stock"]] },
-    "ecommerce-ui": { title: "Shop products", columns: ["Product", "Price", "Availability"], rows: [["Palm sugar", "$4.00", "In stock"], ["Iced coffee", "$3.50", "In stock"], ["Kampot pepper", "$8.00", "Low stock"]] },
-    "seller-ui": { title: "Seller listings", columns: ["Product", "Price", "Status"], rows: [["Palm sugar", "$4.00", "Published"], ["Iced coffee", "$3.50", "Draft"]] },
-    "pcbuild-ui": { title: "PC builds", columns: ["Build", "Budget", "Status"], rows: [["Everyday desktop", "$650", "Ready"], ["Creator workstation", "$1,400", "Draft"]] },
-    "pos-ui": { title: "Recent sales", columns: ["Receipt", "Total", "Status"], rows: [["R-1042", "$18.50", "Paid"], ["R-1041", "$32.00", "Paid"]] },
-    "booking-ui": { title: "Appointments", columns: ["Customer", "Time", "Status"], rows: [["Dara Sok", "Today · 10:30", "Confirmed"], ["Sophea Chan", "Today · 13:00", "Pending"]] },
-    "booking-api": { title: "Appointments", columns: ["Customer", "Time", "Status"], rows: [["Dara Sok", "Today · 10:30", "Confirmed"], ["Sophea Chan", "Today · 13:00", "Pending"]] },
-    "ride-ui": { title: "Ride requests", columns: ["Passenger", "Destination", "Status"], rows: [["Dara Sok", "Central Market", "Driver assigned"], ["Sophea Chan", "Riverside", "Waiting"]] },
-    "ride-api": { title: "Ride requests", columns: ["Passenger", "Destination", "Status"], rows: [["Dara Sok", "Central Market", "Driver assigned"], ["Sophea Chan", "Riverside", "Waiting"]] },
-    "invoice-api": { title: "Invoices", columns: ["Invoice", "Amount", "Status"], rows: [["INV-1042", "$84.00", "Paid"], ["INV-1043", "$26.50", "Due"]] },
-    "pay-api": { title: "Payments", columns: ["Reference", "Amount", "Status"], rows: [["PAY-1042", "$84.00", "Complete"], ["PAY-1043", "$26.50", "Pending"]] },
-    "pay-ui": { title: "Payments", columns: ["Reference", "Amount", "Status"], rows: [["PAY-1042", "$84.00", "Complete"], ["PAY-1043", "$26.50", "Pending"]] },
-    "khqr-api": { title: "KHQR payments", columns: ["Reference", "Amount", "Status"], rows: [["KHQR-1001", "$10.00", "Paid"], ["KHQR-1002", "$24.00", "Waiting"]] },
-    "file-ui": { title: "Files", columns: ["File", "Size", "Status"], rows: [["profile-photo.jpg", "248 KB", "Ready"], ["receipt.pdf", "82 KB", "Ready"]] },
-    "file-api": { title: "Files", columns: ["File", "Size", "Status"], rows: [["profile-photo.jpg", "248 KB", "Ready"], ["receipt.pdf", "82 KB", "Ready"]] },
-    "comment-ui": { title: "Comments", columns: ["Writer", "Comment", "Status"], rows: [["Sophea Chan", "The service was excellent.", "Approved"], ["Dara Sok", "Would recommend.", "Needs review"]] },
-    "comment-api": { title: "Comments", columns: ["Writer", "Comment", "Status"], rows: [["Sophea Chan", "The service was excellent.", "Approved"], ["Dara Sok", "Would recommend.", "Needs review"]] },
-    "contact-api": { title: "Inbox", columns: ["From", "Message", "Status"], rows: [["Dara Sok", "Please send more details.", "Unread"], ["Sophea Chan", "Thank you for your help.", "Read"]] },
-    "newsletter-api": { title: "Subscribers", columns: ["Name", "Email", "Status"], rows: [["Dara Sok", "dara@example.com", "Subscribed"], ["Sophea Chan", "sophea@example.com", "Subscribed"]] },
-    "auction-ui": { title: "Auctions", columns: ["Item", "Highest bid", "Status"], rows: [["Camera lens", "$120", "Open"], ["Desk lamp", "$28", "Ending soon"]] },
-    "auction-api": { title: "Auctions", columns: ["Item", "Highest bid", "Status"], rows: [["Camera lens", "$120", "Open"], ["Desk lamp", "$28", "Ending soon"]] },
-    "repair-ui": { title: "Repair jobs", columns: ["Job", "Customer", "Status"], rows: [["Laptop screen", "Dara Sok", "In progress"], ["Phone battery", "Sophea Chan", "Ready"]] },
-    "repair-api": { title: "Repair jobs", columns: ["Job", "Customer", "Status"], rows: [["Laptop screen", "Dara Sok", "In progress"], ["Phone battery", "Sophea Chan", "Ready"]] },
-    "staff-ui": { title: "Staff tasks", columns: ["Task", "Assigned to", "Status"], rows: [["Review new orders", "Sophea Chan", "Open"], ["Update stock count", "Dara Sok", "Done"]] },
-    "project-ui": { title: "Project tasks", columns: ["Task", "Owner", "Status"], rows: [["Prepare launch", "Sophea Chan", "In progress"], ["Review checklist", "Dara Sok", "Done"]] },
-    "print-ui": { title: "Print jobs", columns: ["Job", "Copies", "Status"], rows: [["Invoice batch", "12", "Queued"], ["Store labels", "40", "Ready"]] },
-    "print-api": { title: "Print jobs", columns: ["Job", "Copies", "Status"], rows: [["Invoice batch", "12", "Queued"], ["Store labels", "40", "Ready"]] },
-    "layout-ui": { title: "Page layouts", columns: ["Page", "Theme", "Status"], rows: [["Home page", "Light", "Published"], ["Staff page", "Dark", "Draft"]] },
-    "layout-module-app": { title: "Page layouts", columns: ["Page", "Theme", "Status"], rows: [["Home page", "Light", "Published"], ["Staff page", "Dark", "Draft"]] },
-    "settings-api": { title: "App settings", columns: ["Setting", "Value", "Status"], rows: [["Default language", "English", "Saved"], ["Page size", "20 items", "Saved"]] },
-    "theme-ui": { title: "Themes", columns: ["Theme", "Mode", "Status"], rows: [["Default", "Light and dark", "Active"], ["Nord", "Dark", "Available"]] },
-    "ui-studio": { title: "UI components", columns: ["Component", "Style", "Status"], rows: [["Primary button", "Blue", "Ready"], ["Product card", "Compact", "Ready"]] },
-    "support-me": { title: "Support options", columns: ["Method", "Example amount", "Status"], rows: [["KHQR", "$5.00", "Available"], ["PayPal", "$10.00", "Available"]] }
-  };
-
-  function renderStaticPreview(doc, frame) {
-    const slug = (frame.title || "example").replace(/\s+preview$/i, "").trim().toLowerCase();
-    const demo = STATIC_DEMOS[slug] || { title: "Sample records", columns: ["Example", "Details", "Status"], rows: [[slug || "module", "Static preview data", "Ready"], ["Sample item", "Example only", "Available"]] };
-    let style = doc.getElementById("static-demo-style");
-    if (!style) {
-      style = doc.createElement("style");
-      style.id = "static-demo-style";
-      style.textContent = ".static-demo{max-width:58rem;margin:0 auto;padding:1rem;color:var(--nz-text,#222);font:inherit}.static-demo-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}.static-demo h1{font-size:1.25rem;margin:0}.static-demo p{margin:.3rem 0;color:var(--nz-muted,#666)}.static-demo button,.static-demo input{font:inherit;padding:.4rem .65rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222)}.static-demo button{cursor:pointer}.static-demo button.primary{background:var(--nz-primary,#1f5fa8);border-color:var(--nz-primary,#1f5fa8);color:var(--nz-on-primary,#fff)}.static-demo .search{display:block;margin:0 0 1rem}.static-demo .search span{display:block;font-size:.85rem;margin-bottom:.25rem}.static-demo .search input{width:min(100%,24rem)}.static-demo .card{border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);padding:1rem;overflow:hidden}.static-demo .card-head{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:.75rem}.static-demo .table-wrap{overflow-x:auto}.static-demo table{width:100%;border-collapse:collapse;text-align:left}.static-demo th,.static-demo td{padding:.55rem;border-bottom:1px solid var(--nz-line2,var(--nz-line,#ccc));vertical-align:top}.static-demo th{font-size:.85rem;color:var(--nz-muted,#666)}.static-demo .demo-state{white-space:nowrap}.static-demo .demo-state button{padding:.2rem .45rem;font-size:.8rem}.static-demo .foot{font-size:.8rem;margin-top:.8rem}";
-      doc.head.appendChild(style);
-    }
-    const page = doc.createElement("main");
-    page.className = "static-demo";
-    page.innerHTML = "<div class=\"static-demo-head\"><div><h1></h1><p>Browser-only simulation · sample data</p></div><button type=\"button\" class=\"primary\" data-add>＋ Add sample</button></div><label class=\"search\"><span>Filter records</span><input type=\"search\" placeholder=\"Search sample data\"></label><section class=\"card\"><div class=\"card-head\"><strong></strong><span aria-live=\"polite\"></span></div><div class=\"table-wrap\"><table><thead><tr></tr></thead><tbody></tbody></table></div></section><p class=\"foot\">Actions change only this preview. Reload to reset. No Go endpoint is called.</p>";
-    page.querySelector("h1").textContent = demo.title;
-    const headings = page.querySelector("thead tr");
-    demo.columns.forEach(label => { const th = doc.createElement("th"); th.textContent = label; headings.appendChild(th); });
-    const actionHead = doc.createElement("th"); actionHead.textContent = "Demo action"; headings.appendChild(actionHead);
-    const body = page.querySelector("tbody");
-    const search = page.querySelector("input[type=search]");
-    const count = page.querySelector(".card-head span");
-    let rows = demo.rows.map(row => [...row]);
-    function draw() {
-      const query = search.value.trim().toLowerCase();
-      body.replaceChildren();
-      const visible = rows.filter(row => row.join(" ").toLowerCase().includes(query));
-      visible.forEach(row => {
-        const tr = doc.createElement("tr");
-        row.forEach(value => { const td = doc.createElement("td"); td.textContent = value; tr.appendChild(td); });
-        const action = doc.createElement("td"); action.className = "demo-state";
-        const button = doc.createElement("button"); button.type = "button"; button.textContent = "Mark reviewed";
-        button.addEventListener("click", () => { row[row.length - 1] = "Reviewed in preview"; draw(); });
-        action.appendChild(button); tr.appendChild(action); body.appendChild(tr);
-      });
-      count.textContent = `${visible.length} of ${rows.length} sample records`;
-    }
-    search.addEventListener("input", draw);
-    page.querySelector("[data-add]").addEventListener("click", () => {
-      const n = rows.length + 1;
-      rows.push([`Sample ${n}`, "Added in this preview", "New"]);
-      draw();
-    });
-    doc.body.replaceChildren(page);
-    draw();
-  }
-
   const sel = document.getElementById("theme-select");
   const frame = document.getElementById("preview");
   let current = localStorage.getItem("nz-example-theme") || "default";
@@ -128,8 +42,6 @@
       const doc = frame.contentDocument;
       if (!doc) return;
       applyThemeToDoc(doc, current);
-      renderStaticPreview(doc, frame);
-      document.querySelectorAll(".panel-head .note").forEach(n => { if (n.textContent.includes("static preview")) n.textContent = "(sample data · browser-only interactions)"; });
       doc.querySelectorAll("select").forEach(s => {
         if (Array.from(s.options).some(o => o.value === "nord")) {
           s.addEventListener("change", () => setTheme(s.value || "default"));
