@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>booking-api example — NZ GO MODULE</title>
+<meta name="description" content="Customers choose a service, a day and a free time. The shop has opening hours, staff, days off and reminders. Two people can never get the same time, the database refuses it.">
+<link rel="stylesheet" href="/example/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">NZ <b>GO</b> MODULE</a>
+  <a href="/example/">All examples</a>
+  <a href="/nz-modules/">Modules</a>
+  <a href="https://github.com/SORNISITH/booking-api/tree/main/example">Source</a>
+</header>
+<main>
+  <section class="head">
+    <div>
+      <h1>booking-api: Appointments for a salon, clinic or repair shop</h1>
+      <p>Customers choose a service, a day and a free time. The shop has opening hours, staff, days off and reminders. Two people can never get the same time, the database refuses it.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/nz-modules/modules/booking-api/">Module docs</a>
+      <a class="btn" href="https://github.com/SORNISITH/booking-api">GitHub repo</a>
+      <a class="btn primary" href="https://github.com/SORNISITH/booking-api/tree/main/example">example/ source</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>UI Preview <span class="note">(static preview — run locally for live Go endpoints)</span></span>
+      <div class="controls">
+        <label for="theme-select">theme-ui:</label>
+        <select id="theme-select"><option value="default">default</option><option value="gruvbox-dark">gruvbox-dark</option><option value="gruvbox-light">gruvbox-light</option><option value="nord">nord</option><option value="dracula">dracula</option><option value="tokyo-night">tokyo-night</option><option value="catppuccin-mocha">catppuccin-mocha</option><option value="catppuccin-latte">catppuccin-latte</option><option value="solarized-dark">solarized-dark</option><option value="solarized-light">solarized-light</option><option value="one-dark">one-dark</option><option value="kanagawa">kanagawa</option><option value="everforest">everforest</option><option value="rose-pine">rose-pine</option><option value="zenburn">zenburn</option><option value="modus-operandi">modus-operandi</option><option value="modus-vivendi">modus-vivendi</option></select>
+      </div>
+    </div>
+    <iframe id="preview" class="preview" title="booking-api preview" sandbox="allow-same-origin allow-forms" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;booking-api example&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;padding:1rem;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+main{max-width:46rem;margin:auto;display:grid;gap:1rem}
+.bar{display:flex;justify-content:flex-end}
+.card{background:var(--nz-panel,#fff);border:var(--nz-border,1px solid #ccc);border-radius:var(--nz-round,0);padding:1rem;box-shadow:var(--nz-shadow,none)}
+button,input,select{font:inherit;padding:.4rem .6rem;margin:.15rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+button{background:var(--nz-primary,#1f5fa8);color:var(--nz-on-primary,#fff);border-color:var(--nz-primary,#1f5fa8);cursor:pointer}
+pre{white-space:pre-wrap}
+.muted{color:var(--nz-muted,#636363)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;label&gt;Theme &lt;select&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;&lt;option value=&quot;default&quot;&gt;default&lt;/option&gt;&lt;option value=&quot;gruvbox-dark&quot;&gt;gruvbox-dark&lt;/option&gt;&lt;option value=&quot;gruvbox-light&quot;&gt;gruvbox-light&lt;/option&gt;&lt;option value=&quot;nord&quot;&gt;nord&lt;/option&gt;&lt;option value=&quot;dracula&quot;&gt;dracula&lt;/option&gt;&lt;option value=&quot;tokyo-night&quot;&gt;tokyo-night&lt;/option&gt;&lt;option value=&quot;catppuccin-mocha&quot;&gt;catppuccin-mocha&lt;/option&gt;&lt;option value=&quot;catppuccin-latte&quot;&gt;catppuccin-latte&lt;/option&gt;&lt;option value=&quot;solarized-dark&quot;&gt;solarized-dark&lt;/option&gt;&lt;option value=&quot;solarized-light&quot;&gt;solarized-light&lt;/option&gt;&lt;option value=&quot;one-dark&quot;&gt;one-dark&lt;/option&gt;&lt;option value=&quot;kanagawa&quot;&gt;kanagawa&lt;/option&gt;&lt;option value=&quot;everforest&quot;&gt;everforest&lt;/option&gt;&lt;option value=&quot;rose-pine&quot;&gt;rose-pine&lt;/option&gt;&lt;option value=&quot;zenburn&quot;&gt;zenburn&lt;/option&gt;&lt;option value=&quot;modus-operandi&quot;&gt;modus-operandi&lt;/option&gt;&lt;option value=&quot;modus-vivendi&quot;&gt;modus-vivendi&lt;/option&gt;&gt;booking-api&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;h1&gt;booking-api&lt;/h1&gt;
+&lt;p&gt;Pick a service and a free time, book it, and see your bookings. Times are in UTC.&lt;/p&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;label&gt;Service &lt;select id=&quot;service&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;label&gt;Day &lt;input id=&quot;day&quot; type=&quot;date&quot;&gt;&lt;/label&gt;
+  &lt;button type=&quot;button&quot; onclick=&quot;times()&quot;&gt;Show free times&lt;/button&gt;
+  &lt;div id=&quot;free&quot;&gt;&lt;/div&gt;
+  &lt;p&gt;
+    &lt;input id=&quot;name&quot; placeholder=&quot;Name&quot; value=&quot;Ann&quot;&gt;
+    &lt;input id=&quot;phone&quot; placeholder=&quot;Phone&quot; value=&quot;012 345 678&quot;&gt;
+    &lt;input id=&quot;note&quot; placeholder=&quot;Note&quot;&gt;
+    &lt;button type=&quot;button&quot; onclick=&quot;book()&quot;&gt;Book selected time&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;pre id=&quot;msg&quot; class=&quot;muted&quot;&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;My bookings&lt;/h2&gt;
+  &lt;button type=&quot;button&quot; onclick=&quot;mine()&quot;&gt;Refresh my bookings&lt;/button&gt;
+  &lt;pre id=&quot;mine&quot;&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;/main&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>Run locally</span>
+      <button type="button" class="copy-btn" data-copy="run-cmd">Copy command</button>
+    </div>
+    <pre id="run-cmd">git clone https://github.com/SORNISITH/booking-api.git
+cd booking-api
+go run ./example
+# Open http://127.0.0.1:8116</pre>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="main">example/main.go</button>
+        <button type="button" class="tab" data-tab="second">example/index.html</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="copy-btn" data-copy="code-main">Copy main.go</button>
+        <button type="button" class="copy-btn" data-copy="code-second">Copy index.html</button>
+      </div>
+    </div>
+    <div class="code-wrap" data-pane="main"><pre id="code-main">// Demo of booking-api: go run ./example, then open http://127.0.0.1:8116
+package main
+
+import (
+	&quot;context&quot;
+	&quot;database/sql&quot;
+	_ &quot;embed&quot;
+	&quot;html/template&quot;
+	&quot;log&quot;
+	&quot;net/http&quot;
+	&quot;time&quot;
+
+	authapi &quot;github.com/SORNISITH/auth-api&quot;
+	bookingapi &quot;github.com/SORNISITH/booking-api&quot;
+	themeui &quot;github.com/SORNISITH/theme-ui&quot;
+	&quot;github.com/gin-gonic/gin&quot;
+	_ &quot;modernc.org/sqlite&quot;
+)
+
+//go:embed index.html
+var pageText string
+
+var page = template.Must(template.New(&quot;page&quot;).Parse(pageText))
+
+// demoAuth [Private]: everyone is the user &quot;demo&quot;, never use it in a real app.
+type demoAuth struct{}
+
+// CurrentUser [Private]: the demo user.
+func (demoAuth) CurrentUser(*gin.Context) (authapi.User, bool) {
+	return authapi.User{ID: &quot;demo&quot;, Email: &quot;demo@example.com&quot;, Username: &quot;demo&quot;}, true
+}
+
+// InjectUser [Private]: does nothing.
+func (demoAuth) InjectUser() gin.HandlerFunc { return func(*gin.Context) {} }
+
+// RequireAuth [Private]: lets everyone pass.
+func (demoAuth) RequireAuth() gin.HandlerFunc { return func(*gin.Context) {} }
+
+// check [Private]: stops the demo on a setup error.
+func check(err error) {
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func main() {
+	db, err := sql.Open(&quot;sqlite&quot;, &quot;:memory:&quot;)
+	check(err)
+	db.SetMaxOpenConns(1)
+	r := gin.New()
+	check(themeui.New(themeui.Config{Router: r, Pick: func(c *gin.Context) themeui.Theme {
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		return theme
+	}}).Init())
+	r.GET(&quot;/&quot;, func(c *gin.Context) {
+		if name, set := c.GetQuery(&quot;theme&quot;); set {
+			if theme, ok := themeui.Find(name); ok {
+				c.SetCookie(&quot;theme&quot;, theme.Name, 0, &quot;/&quot;, &quot;&quot;, false, true)
+			} else {
+				c.SetCookie(&quot;theme&quot;, &quot;&quot;, -1, &quot;/&quot;, &quot;&quot;, false, true)
+			}
+			c.Redirect(http.StatusSeeOther, &quot;/&quot;)
+			return
+		}
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		c.Header(&quot;Content-Type&quot;, &quot;text/html; charset=utf-8&quot;)
+		if err := page.Execute(c.Writer, gin.H{&quot;Themes&quot;: themeui.Themes, &quot;Theme&quot;: theme}); err != nil {
+			log.Print(err)
+		}
+	})
+	hours := map[time.Weekday][]string{}
+	for day := time.Sunday; day &lt;= time.Saturday; day++ {
+		hours[day] = []string{&quot;08:00-17:00&quot;}
+	}
+	zone := time.UTC
+	booking := bookingapi.New(bookingapi.Config{
+		Router: r, Auth: demoAuth{}, DB: db, Dialect: &quot;sqlite&quot;, Admin: func(*gin.Context) {},
+		Staff: []string{&quot;Sophea&quot;, &quot;Dara&quot;}, Zone: zone, Hours: hours, Notice: time.Hour,
+	})
+	check(booking.Init())
+	ctx := context.Background()
+	haircut, err := booking.SaveService(ctx, bookingapi.Service{Name: &quot;Haircut&quot;, Minutes: 30, Cents: 500})
+	check(err)
+	_, err = booking.SaveService(ctx, bookingapi.Service{Name: &quot;Color&quot;, Minutes: 60, Cents: 1500, Staff: &quot;Dara&quot;})
+	check(err)
+	day := time.Now().In(zone).AddDate(0, 0, 1)
+	at := time.Date(day.Year(), day.Month(), day.Day(), 9, 0, 0, 0, zone)
+	_, err = booking.Book(ctx, bookingapi.NewBooking{Service: haircut.ID, StartsAt: at.UnixMilli(), Staff: &quot;Sophea&quot;, Name: &quot;Demo User&quot;, Phone: &quot;012 345 678&quot;, UserID: &quot;demo&quot;})
+	check(err)
+	check(r.Run(&quot;127.0.0.1:8116&quot;))
+}
+</pre></div>
+    <div class="code-wrap hidden" data-pane="second"><pre id="code-second">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;booking-api example&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;padding:1rem;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+main{max-width:46rem;margin:auto;display:grid;gap:1rem}
+.bar{display:flex;justify-content:flex-end}
+.card{background:var(--nz-panel,#fff);border:var(--nz-border,1px solid #ccc);border-radius:var(--nz-round,0);padding:1rem;box-shadow:var(--nz-shadow,none)}
+button,input,select{font:inherit;padding:.4rem .6rem;margin:.15rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+button{background:var(--nz-primary,#1f5fa8);color:var(--nz-on-primary,#fff);border-color:var(--nz-primary,#1f5fa8);cursor:pointer}
+pre{white-space:pre-wrap}
+.muted{color:var(--nz-muted,#636363)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;label&gt;Theme &lt;select onchange=&quot;location=&#x27;/?theme=&#x27;+this.value&quot;&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;{{range .Themes}}&lt;option value=&quot;{{.Name}}&quot; {{if eq .Name $.Theme.Name}}selected{{end}}&gt;{{.Name}}&lt;/option&gt;{{end}}&lt;/select&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;h1&gt;booking-api&lt;/h1&gt;
+&lt;p&gt;Pick a service and a free time, book it, and see your bookings. Times are in UTC.&lt;/p&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;label&gt;Service &lt;select id=&quot;service&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;label&gt;Day &lt;input id=&quot;day&quot; type=&quot;date&quot;&gt;&lt;/label&gt;
+  &lt;button type=&quot;button&quot; onclick=&quot;times()&quot;&gt;Show free times&lt;/button&gt;
+  &lt;div id=&quot;free&quot;&gt;&lt;/div&gt;
+  &lt;p&gt;
+    &lt;input id=&quot;name&quot; placeholder=&quot;Name&quot; value=&quot;Ann&quot;&gt;
+    &lt;input id=&quot;phone&quot; placeholder=&quot;Phone&quot; value=&quot;012 345 678&quot;&gt;
+    &lt;input id=&quot;note&quot; placeholder=&quot;Note&quot;&gt;
+    &lt;button type=&quot;button&quot; onclick=&quot;book()&quot;&gt;Book selected time&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;pre id=&quot;msg&quot; class=&quot;muted&quot;&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;My bookings&lt;/h2&gt;
+  &lt;button type=&quot;button&quot; onclick=&quot;mine()&quot;&gt;Refresh my bookings&lt;/button&gt;
+  &lt;pre id=&quot;mine&quot;&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $ = (id) =&gt; document.getElementById(id)
+let chosen = null
+const clock = (ms) =&gt; new Date(ms).toISOString().slice(11, 16)
+const dayString = (ms) =&gt; new Date(ms).toISOString().slice(0, 10)
+$(&#x27;day&#x27;).value = dayString(Date.now() + 864e5)
+
+async function services() {
+  const list = await (await fetch(&#x27;/api/booking/services&#x27;)).json()
+  $(&#x27;service&#x27;).replaceChildren(...list.map((s) =&gt; {
+    const o = document.createElement(&#x27;option&#x27;)
+    o.value = s.id
+    o.textContent = s.name + &#x27; (&#x27; + s.minutes + &#x27; min&#x27; + (s.cents ? &#x27;, &#x27; + (s.cents / 100).toFixed(2) + &#x27; USD&#x27; : &#x27;&#x27;) + &#x27;)&#x27;
+    return o
+  }))
+}
+async function times() {
+  chosen = null
+  const q = new URLSearchParams({ service: $(&#x27;service&#x27;).value, day: $(&#x27;day&#x27;).value })
+  const res = await fetch(&#x27;/api/booking/free?&#x27; + q)
+  const list = await res.json()
+  $(&#x27;free&#x27;).replaceChildren(...(Array.isArray(list) ? list : []).map((t) =&gt; {
+    const b = document.createElement(&#x27;button&#x27;)
+    b.type = &#x27;button&#x27;
+    b.textContent = clock(t.starts_at) + &#x27; &#x27; + t.staff.filter(Boolean).join(&#x27; / &#x27;)
+    b.onclick = () =&gt; { chosen = { starts_at: t.starts_at, staff: t.staff[0] || &#x27;&#x27; }; $(&#x27;msg&#x27;).textContent = &#x27;Selected &#x27; + clock(t.starts_at) + &#x27;, &#x27; + chosen.staff }
+    return b
+  }))
+  if (!Array.isArray(list) || !list.length) $(&#x27;msg&#x27;).textContent = &#x27;No free times.&#x27;
+  else $(&#x27;msg&#x27;).textContent = &#x27;&#x27;
+}
+async function book() {
+  if (!chosen) { $(&#x27;msg&#x27;).textContent = &#x27;Choose a free time first.&#x27;; return }
+  const res = await fetch(&#x27;/api/booking&#x27;, {
+    method: &#x27;POST&#x27;, headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27; },
+    body: JSON.stringify({ service: $(&#x27;service&#x27;).value, starts_at: chosen.starts_at, staff: chosen.staff, name: $(&#x27;name&#x27;).value, phone: $(&#x27;phone&#x27;).value, note: $(&#x27;note&#x27;).value })
+  })
+  const out = await res.json()
+  $(&#x27;msg&#x27;).textContent = res.status + &#x27; &#x27; + (out.error || out.service + &#x27; at &#x27; + clock(out.starts_at))
+  if (res.ok) { await times(); await mine() }
+}
+async function mine() {
+  const res = await fetch(&#x27;/api/booking/mine&#x27;)
+  const list = await res.json()
+  $(&#x27;mine&#x27;).textContent = JSON.stringify(list, null, 2)
+}
+async function cancel(id) {
+  const res = await fetch(&#x27;/api/booking/&#x27; + id + &#x27;/cancel&#x27;, { method: &#x27;POST&#x27; })
+  const out = await res.json()
+  $(&#x27;msg&#x27;).textContent = res.status + &#x27; &#x27; + (out.error || &#x27;cancelled&#x27;)
+  await times(); await mine()
+}
+services().then(times).then(mine)
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+  </section>
+</main>
+<footer>
+  <span>Nz Dev · booking-api example</span>
+  <a href="/example/">All 77 examples</a>
+  <a href="https://github.com/SORNISITH/booking-api">GitHub</a>
+</footer>
+<script src="/example/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ecommerce-ui example — NZ GO MODULE</title>
+<meta name="description" content="Ready pages for a shop: products, search, cart, checkout, orders, and a part for the seller. It talks to the API of `ecommerce`. English and Khmer, light and dark, phone and desktop.">
+<link rel="stylesheet" href="/example/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">NZ <b>GO</b> MODULE</a>
+  <a href="/example/">All examples</a>
+  <a href="/nz-modules/">Modules</a>
+  <a href="https://github.com/SORNISITH/ecommerce-ui/tree/main/example">Source</a>
+</header>
+<main>
+  <section class="head">
+    <div>
+      <h1>ecommerce-ui: Shop pages for Go</h1>
+      <p>Ready pages for a shop: products, search, cart, checkout, orders, and a part for the seller. It talks to the API of `ecommerce`. English and Khmer, light and dark, phone and desktop.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/nz-modules/modules/ecommerce-ui/">Module docs</a>
+      <a class="btn" href="https://github.com/SORNISITH/ecommerce-ui">GitHub repo</a>
+      <a class="btn primary" href="https://github.com/SORNISITH/ecommerce-ui/tree/main/example">example/ source</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>UI Preview <span class="note">(static preview — run locally for live Go endpoints)</span></span>
+      <div class="controls">
+        <label for="theme-select">theme-ui:</label>
+        <select id="theme-select"><option value="default">default</option><option value="gruvbox-dark">gruvbox-dark</option><option value="gruvbox-light">gruvbox-light</option><option value="nord">nord</option><option value="dracula">dracula</option><option value="tokyo-night">tokyo-night</option><option value="catppuccin-mocha">catppuccin-mocha</option><option value="catppuccin-latte">catppuccin-latte</option><option value="solarized-dark">solarized-dark</option><option value="solarized-light">solarized-light</option><option value="one-dark">one-dark</option><option value="kanagawa">kanagawa</option><option value="everforest">everforest</option><option value="rose-pine">rose-pine</option><option value="zenburn">zenburn</option><option value="modus-operandi">modus-operandi</option><option value="modus-vivendi">modus-vivendi</option></select>
+      </div>
+    </div>
+    <iframe id="preview" class="preview" title="ecommerce-ui preview" sandbox="allow-same-origin allow-forms" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;ecommerce-ui example&lt;/title&gt;
+&lt;style&gt;
+html,body{height:100%;margin:0;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+body{display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+.bar h1{font-size:1rem;margin:0}
+select{font:inherit;padding:.3rem .5rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+iframe{flex:1;width:100%;border:0;background:var(--nz-bg,#f2f2f2)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;h1&gt;ecommerce-ui (in-memory shop API)&lt;/h1&gt;
+  &lt;label&gt;Theme &lt;select&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;&lt;option value=&quot;default&quot;&gt;default&lt;/option&gt;&lt;option value=&quot;gruvbox-dark&quot;&gt;gruvbox-dark&lt;/option&gt;&lt;option value=&quot;gruvbox-light&quot;&gt;gruvbox-light&lt;/option&gt;&lt;option value=&quot;nord&quot;&gt;nord&lt;/option&gt;&lt;option value=&quot;dracula&quot;&gt;dracula&lt;/option&gt;&lt;option value=&quot;tokyo-night&quot;&gt;tokyo-night&lt;/option&gt;&lt;option value=&quot;catppuccin-mocha&quot;&gt;catppuccin-mocha&lt;/option&gt;&lt;option value=&quot;catppuccin-latte&quot;&gt;catppuccin-latte&lt;/option&gt;&lt;option value=&quot;solarized-dark&quot;&gt;solarized-dark&lt;/option&gt;&lt;option value=&quot;solarized-light&quot;&gt;solarized-light&lt;/option&gt;&lt;option value=&quot;one-dark&quot;&gt;one-dark&lt;/option&gt;&lt;option value=&quot;kanagawa&quot;&gt;kanagawa&lt;/option&gt;&lt;option value=&quot;everforest&quot;&gt;everforest&lt;/option&gt;&lt;option value=&quot;rose-pine&quot;&gt;rose-pine&lt;/option&gt;&lt;option value=&quot;zenburn&quot;&gt;zenburn&lt;/option&gt;&lt;option value=&quot;modus-operandi&quot;&gt;modus-operandi&lt;/option&gt;&lt;option value=&quot;modus-vivendi&quot;&gt;modus-vivendi&lt;/option&gt;&gt;ecommerce-ui&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;iframe src=&quot;/shop&quot; title=&quot;ecommerce-ui page&quot;&gt;&lt;/iframe&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>Run locally</span>
+      <button type="button" class="copy-btn" data-copy="run-cmd">Copy command</button>
+    </div>
+    <pre id="run-cmd">git clone https://github.com/SORNISITH/ecommerce-ui.git
+cd ecommerce-ui
+go run ./example
+# Open http://127.0.0.1:8143</pre>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="main">example/main.go</button>
+        <button type="button" class="tab" data-tab="second">example/index.html</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="copy-btn" data-copy="code-main">Copy main.go</button>
+        <button type="button" class="copy-btn" data-copy="code-second">Copy index.html</button>
+      </div>
+    </div>
+    <div class="code-wrap" data-pane="main"><pre id="code-main">// Demo of ecommerce-ui: go run ./example, then open http://127.0.0.1:8143
+package main
+
+import (
+	_ &quot;embed&quot;
+	&quot;encoding/json&quot;
+	&quot;html/template&quot;
+	&quot;net/http&quot;
+	&quot;slices&quot;
+	&quot;strings&quot;
+	&quot;sync&quot;
+
+	ecommerceui &quot;github.com/SORNISITH/ecommerce-ui&quot;
+	themeui &quot;github.com/SORNISITH/theme-ui&quot;
+	&quot;github.com/gin-gonic/gin&quot;
+)
+
+//go:embed index.html
+var pageText string
+
+var page = template.Must(template.New(&quot;page&quot;).Parse(pageText))
+
+type fakeVariant struct {
+	ID         string `json:&quot;id&quot;`
+	Name       string `json:&quot;name&quot;`
+	SKU        string `json:&quot;sku&quot;`
+	PriceCents int64  `json:&quot;price_cents&quot;`
+	WasCents   int64  `json:&quot;was_cents&quot;`
+	Stock      int64  `json:&quot;stock&quot;`
+	Condition  string `json:&quot;condition&quot;`
+}
+
+type fakeProduct struct {
+	ID          string         `json:&quot;id&quot;`
+	CategoryID  string         `json:&quot;category_id&quot;`
+	Slug        string         `json:&quot;slug&quot;`
+	Name        string         `json:&quot;name&quot;`
+	Brand       string         `json:&quot;brand&quot;`
+	Description string         `json:&quot;description&quot;`
+	Images      []string       `json:&quot;images&quot;`
+	PriceCents  int64          `json:&quot;price_cents&quot;`
+	WasCents    int64          `json:&quot;was_cents&quot;`
+	Stock       int64          `json:&quot;stock&quot;`
+	Data        map[string]any `json:&quot;data&quot;`
+	Variants    []fakeVariant  `json:&quot;variants&quot;`
+}
+
+type fakeCartItem struct {
+	VariantID   string `json:&quot;variant_id&quot;`
+	ProductID   string `json:&quot;product_id&quot;`
+	ProductName string `json:&quot;product_name&quot;`
+	VariantName string `json:&quot;variant_name&quot;`
+	PriceCents  int64  `json:&quot;price_cents&quot;`
+	Quantity    int64  `json:&quot;quantity&quot;`
+}
+
+type fakeOrder struct {
+	ID         string         `json:&quot;id&quot;`
+	Status     string         `json:&quot;status&quot;`
+	Items      []fakeCartItem `json:&quot;items&quot;`
+	TotalCents int64          `json:&quot;total_cents&quot;`
+	CreatedAt  int64          `json:&quot;created_at&quot;`
+}
+
+type fakeShop struct {
+	mu       sync.Mutex
+	cats     []map[string]any
+	products []fakeProduct
+	cart     map[string]int64
+	orders   []fakeOrder
+}
+
+func newFakeShop() *fakeShop {
+	return &amp;fakeShop{
+		cats: []map[string]any{
+			{&quot;id&quot;: &quot;c1&quot;, &quot;parent_id&quot;: &quot;&quot;, &quot;slug&quot;: &quot;drinks&quot;, &quot;name&quot;: &quot;Drinks&quot;},
+			{&quot;id&quot;: &quot;c2&quot;, &quot;parent_id&quot;: &quot;&quot;, &quot;slug&quot;: &quot;crafts&quot;, &quot;name&quot;: &quot;Crafts&quot;},
+		},
+		products: []fakeProduct{
+			{
+				ID: &quot;p1&quot;, CategoryID: &quot;c1&quot;, Slug: &quot;kampot-tea&quot;, Name: &quot;Kampot Green Tea&quot;, Brand: &quot;Sok&quot;,
+				Description: &quot;Fresh tea leaves packed in a tin box.&quot;, Images: []string{}, PriceCents: 650, WasCents: 800, Stock: 12,
+				Data:     map[string]any{&quot;Origin&quot;: &quot;Kampot&quot;},
+				Variants: []fakeVariant{{ID: &quot;v1&quot;, Name: &quot;100g Tin&quot;, SKU: &quot;TEA-100&quot;, PriceCents: 650, WasCents: 800, Stock: 12, Condition: &quot;new&quot;}},
+			},
+			{
+				ID: &quot;p2&quot;, CategoryID: &quot;c2&quot;, Slug: &quot;krama-scarf&quot;, Name: &quot;Cotton Krama&quot;, Brand: &quot;Sok&quot;,
+				Description: &quot;Hand-woven cotton scarf.&quot;, Images: []string{}, PriceCents: 1200, Stock: 7,
+				Data: map[string]any{&quot;Material&quot;: &quot;Cotton&quot;},
+				Variants: []fakeVariant{
+					{ID: &quot;v2&quot;, Name: &quot;Blue&quot;, SKU: &quot;KRM-B&quot;, PriceCents: 1200, Stock: 4, Condition: &quot;new&quot;},
+					{ID: &quot;v3&quot;, Name: &quot;Red&quot;, SKU: &quot;KRM-R&quot;, PriceCents: 1200, Stock: 3, Condition: &quot;new&quot;},
+				},
+			},
+		},
+		cart: map[string]int64{&quot;v1&quot;: 1},
+		orders: []fakeOrder{
+			{ID: &quot;ord-1&quot;, Status: &quot;pending&quot;, Items: []fakeCartItem{{VariantID: &quot;v2&quot;, ProductID: &quot;p2&quot;, ProductName: &quot;Cotton Krama&quot;, VariantName: &quot;Blue&quot;, PriceCents: 1200, Quantity: 1}}, TotalCents: 1200, CreatedAt: 1700000000000},
+		},
+	}
+}
+
+func (s *fakeShop) cartPayload() gin.H {
+	items := []fakeCartItem{}
+	var qty, total int64
+	for vid, q := range s.cart {
+		if q &lt;= 0 {
+			continue
+		}
+		for _, p := range s.products {
+			for _, v := range p.Variants {
+				if v.ID == vid {
+					items = append(items, fakeCartItem{VariantID: v.ID, ProductID: p.ID, ProductName: p.Name, VariantName: v.Name, PriceCents: v.PriceCents, Quantity: q})
+					qty += q
+					total += v.PriceCents * q
+				}
+			}
+		}
+	}
+	return gin.H{&quot;items&quot;: items, &quot;quantity&quot;: qty, &quot;total_cents&quot;: total, &quot;guest&quot;: false}
+}
+
+func main() {
+	r := gin.New()
+	if err := themeui.New(themeui.Config{Router: r, Pick: func(c *gin.Context) themeui.Theme {
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		return theme
+	}}).Init(); err != nil {
+		panic(err)
+	}
+	r.GET(&quot;/&quot;, func(c *gin.Context) {
+		if name, set := c.GetQuery(&quot;theme&quot;); set {
+			if theme, ok := themeui.Find(name); ok {
+				c.SetCookie(&quot;theme&quot;, theme.Name, 0, &quot;/&quot;, &quot;&quot;, false, true)
+			} else {
+				c.SetCookie(&quot;theme&quot;, &quot;&quot;, -1, &quot;/&quot;, &quot;&quot;, false, true)
+			}
+			c.Redirect(http.StatusSeeOther, &quot;/&quot;)
+			return
+		}
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		c.Header(&quot;Content-Type&quot;, &quot;text/html; charset=utf-8&quot;)
+		_ = page.Execute(c.Writer, gin.H{&quot;Themes&quot;: themeui.Themes, &quot;Theme&quot;: theme})
+	})
+
+	shop := newFakeShop()
+	api := r.Group(&quot;/api/shop&quot;)
+	api.GET(&quot;/categories&quot;, func(c *gin.Context) { c.JSON(http.StatusOK, shop.cats) })
+	api.GET(&quot;/products&quot;, func(c *gin.Context) {
+		q := strings.ToLower(c.Query(&quot;q&quot;))
+		cat := c.Query(&quot;category&quot;)
+		shop.mu.Lock()
+		defer shop.mu.Unlock()
+		out := []fakeProduct{}
+		for _, p := range shop.products {
+			if q != &quot;&quot; &amp;&amp; !strings.Contains(strings.ToLower(p.Name), q) {
+				continue
+			}
+			if cat != &quot;&quot; {
+				ok := false
+				for _, ct := range shop.cats {
+					if ct[&quot;slug&quot;] == cat &amp;&amp; ct[&quot;id&quot;] == p.CategoryID {
+						ok = true
+					}
+				}
+				if !ok {
+					continue
+				}
+			}
+			out = append(out, p)
+		}
+		c.JSON(http.StatusOK, gin.H{&quot;items&quot;: out, &quot;next&quot;: &quot;&quot;})
+	})
+	api.GET(&quot;/products/:slug&quot;, func(c *gin.Context) {
+		slug := c.Param(&quot;slug&quot;)
+		shop.mu.Lock()
+		defer shop.mu.Unlock()
+		for _, p := range shop.products {
+			if p.Slug == slug || p.ID == slug {
+				c.JSON(http.StatusOK, p)
+				return
+			}
+		}
+		c.Status(http.StatusNotFound)
+	})
+	api.GET(&quot;/cart&quot;, func(c *gin.Context) {
+		shop.mu.Lock()
+		defer shop.mu.Unlock()
+		c.JSON(http.StatusOK, shop.cartPayload())
+	})
+	api.POST(&quot;/cart&quot;, func(c *gin.Context) {
+		var in struct {
+			VariantID string `json:&quot;variant_id&quot;`
+			Quantity  int64  `json:&quot;quantity&quot;`
+		}
+		if err := json.NewDecoder(c.Request.Body).Decode(&amp;in); err != nil {
+			c.Status(http.StatusBadRequest)
+			return
+		}
+		shop.mu.Lock()
+		defer shop.mu.Unlock()
+		if in.Quantity &lt; 1 {
+			in.Quantity = 1
+		}
+		shop.cart[in.VariantID] += in.Quantity
+		c.JSON(http.StatusOK, shop.cartPayload())
+	})
+	api.PUT(&quot;/cart/:id&quot;, func(c *gin.Context) {
+		var in struct {
+			Quantity int64 `json:&quot;quantity&quot;`
+		}
+		if err := json.NewDecoder(c.Request.Body).Decode(&amp;in); err != nil {
+			c.Status(http.StatusBadRequest)
+			return
+		}
+		shop.mu.Lock()
+		defer shop.mu.Unlock()
+		if in.Quantity &lt;= 0 {
+			delete(shop.cart, c.Param(&quot;id&quot;))
+		} else {
+			shop.cart[c.Param(&quot;id&quot;)] = in.Quantity
+		}
+		c.JSON(http.StatusOK, shop.cartPayload())
+	})
+	api.GET(&quot;/orders&quot;, func(c *gin.Context) {
+		shop.mu.Lock()
+		defer shop.mu.Unlock()
+		c.JSON(http.StatusOK, gin.H{&quot;items&quot;: slices.Clone(shop.orders), &quot;next&quot;: &quot;&quot;})
+	})
+	api.GET(&quot;/orders/:id&quot;, func(c *gin.Context) {
+		shop.mu.Lock()
+		defer shop.mu.Unlock()
+		for _, o := range shop.orders {
+			if o.ID == c.Param(&quot;id&quot;) {
+				c.JSON(http.StatusOK, o)
+				return
+			}
+		}
+		c.Status(http.StatusNotFound)
+	})
+	api.POST(&quot;/orders&quot;, func(c *gin.Context) {
+		shop.mu.Lock()
+		defer shop.mu.Unlock()
+		payload := shop.cartPayload()
+		items := payload[&quot;items&quot;].([]fakeCartItem)
+		total := payload[&quot;total_cents&quot;].(int64)
+		o := fakeOrder{ID: &quot;ord-&quot; + string(rune(&#x27;2&#x27;+len(shop.orders))), Status: &quot;pending&quot;, Items: items, TotalCents: total, CreatedAt: 1700000100000}
+		if c.Query(&quot;preview&quot;) == &quot;1&quot; {
+			c.JSON(http.StatusOK, o)
+			return
+		}
+		shop.orders = append([]fakeOrder{o}, shop.orders...)
+		shop.cart = map[string]int64{}
+		c.JSON(http.StatusCreated, o)
+	})
+	api.GET(&quot;/admin/orders&quot;, func(c *gin.Context) {
+		shop.mu.Lock()
+		defer shop.mu.Unlock()
+		c.JSON(http.StatusOK, gin.H{&quot;items&quot;: slices.Clone(shop.orders), &quot;next&quot;: &quot;&quot;})
+	})
+
+	if err := ecommerceui.New(ecommerceui.Config{Router: r, Prefix: &quot;/shop&quot;, API: &quot;/api/shop&quot;, Title: &quot;Sok Shop&quot;, HomeURL: &quot;/&quot;}).Init(); err != nil {
+		panic(err)
+	}
+	if err := r.Run(&quot;127.0.0.1:8143&quot;); err != nil {
+		panic(err)
+	}
+}
+</pre></div>
+    <div class="code-wrap hidden" data-pane="second"><pre id="code-second">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;ecommerce-ui example&lt;/title&gt;
+&lt;style&gt;
+html,body{height:100%;margin:0;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+body{display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+.bar h1{font-size:1rem;margin:0}
+select{font:inherit;padding:.3rem .5rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+iframe{flex:1;width:100%;border:0;background:var(--nz-bg,#f2f2f2)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;h1&gt;ecommerce-ui (in-memory shop API)&lt;/h1&gt;
+  &lt;label&gt;Theme &lt;select onchange=&quot;location=&#x27;/?theme=&#x27;+this.value&quot;&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;{{range .Themes}}&lt;option value=&quot;{{.Name}}&quot; {{if eq .Name $.Theme.Name}}selected{{end}}&gt;{{.Name}}&lt;/option&gt;{{end}}&lt;/select&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;iframe src=&quot;/shop&quot; title=&quot;ecommerce-ui page&quot;&gt;&lt;/iframe&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+  </section>
+</main>
+<footer>
+  <span>Nz Dev · ecommerce-ui example</span>
+  <a href="/example/">All 77 examples</a>
+  <a href="https://github.com/SORNISITH/ecommerce-ui">GitHub</a>
+</footer>
+<script src="/example/app.js" defer></script>
+</body>
+</html>

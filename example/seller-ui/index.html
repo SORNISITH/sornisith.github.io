@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>seller-ui example — NZ GO MODULE</title>
+<meta name="description" content="Two pages for `seller-api`. A seller opens a shop, sets bank account and delivery prices, and sees the balance. You open or block shops, set fees and add money.">
+<link rel="stylesheet" href="/example/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">NZ <b>GO</b> MODULE</a>
+  <a href="/example/">All examples</a>
+  <a href="/nz-modules/">Modules</a>
+  <a href="https://github.com/SORNISITH/seller-ui/tree/main/example">Source</a>
+</header>
+<main>
+  <section class="head">
+    <div>
+      <h1>seller-ui: Pages for seller-api</h1>
+      <p>Two pages for `seller-api`. A seller opens a shop, sets bank account and delivery prices, and sees the balance. You open or block shops, set fees and add money.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/nz-modules/modules/seller-ui/">Module docs</a>
+      <a class="btn" href="https://github.com/SORNISITH/seller-ui">GitHub repo</a>
+      <a class="btn primary" href="https://github.com/SORNISITH/seller-ui/tree/main/example">example/ source</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>UI Preview <span class="note">(static preview — run locally for live Go endpoints)</span></span>
+      <div class="controls">
+        <label for="theme-select">theme-ui:</label>
+        <select id="theme-select"><option value="default">default</option><option value="gruvbox-dark">gruvbox-dark</option><option value="gruvbox-light">gruvbox-light</option><option value="nord">nord</option><option value="dracula">dracula</option><option value="tokyo-night">tokyo-night</option><option value="catppuccin-mocha">catppuccin-mocha</option><option value="catppuccin-latte">catppuccin-latte</option><option value="solarized-dark">solarized-dark</option><option value="solarized-light">solarized-light</option><option value="one-dark">one-dark</option><option value="kanagawa">kanagawa</option><option value="everforest">everforest</option><option value="rose-pine">rose-pine</option><option value="zenburn">zenburn</option><option value="modus-operandi">modus-operandi</option><option value="modus-vivendi">modus-vivendi</option></select>
+      </div>
+    </div>
+    <iframe id="preview" class="preview" title="seller-ui preview" sandbox="allow-same-origin allow-forms" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;seller-ui example&lt;/title&gt;
+&lt;style&gt;
+html,body{height:100%;margin:0;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+body{display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+.bar h1{font-size:1rem;margin:0}
+.nav{display:flex;gap:.5rem;align-items:center}
+button,select{font:inherit;padding:.3rem .6rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0);cursor:pointer}
+iframe{flex:1;width:100%;border:0;background:var(--nz-bg,#f2f2f2)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;h1&gt;seller-ui (simulated sellers API)&lt;/h1&gt;
+  &lt;div class=&quot;nav&quot;&gt;
+    &lt;button onclick=&quot;view.src=&#x27;/sell&#x27;&quot;&gt;Seller&lt;/button&gt;
+    &lt;button onclick=&quot;view.src=&#x27;/sell/admin&#x27;&quot;&gt;Admin&lt;/button&gt;
+    &lt;label&gt;Theme &lt;select&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;&lt;option value=&quot;default&quot;&gt;default&lt;/option&gt;&lt;option value=&quot;gruvbox-dark&quot;&gt;gruvbox-dark&lt;/option&gt;&lt;option value=&quot;gruvbox-light&quot;&gt;gruvbox-light&lt;/option&gt;&lt;option value=&quot;nord&quot;&gt;nord&lt;/option&gt;&lt;option value=&quot;dracula&quot;&gt;dracula&lt;/option&gt;&lt;option value=&quot;tokyo-night&quot;&gt;tokyo-night&lt;/option&gt;&lt;option value=&quot;catppuccin-mocha&quot;&gt;catppuccin-mocha&lt;/option&gt;&lt;option value=&quot;catppuccin-latte&quot;&gt;catppuccin-latte&lt;/option&gt;&lt;option value=&quot;solarized-dark&quot;&gt;solarized-dark&lt;/option&gt;&lt;option value=&quot;solarized-light&quot;&gt;solarized-light&lt;/option&gt;&lt;option value=&quot;one-dark&quot;&gt;one-dark&lt;/option&gt;&lt;option value=&quot;kanagawa&quot;&gt;kanagawa&lt;/option&gt;&lt;option value=&quot;everforest&quot;&gt;everforest&lt;/option&gt;&lt;option value=&quot;rose-pine&quot;&gt;rose-pine&lt;/option&gt;&lt;option value=&quot;zenburn&quot;&gt;zenburn&lt;/option&gt;&lt;option value=&quot;modus-operandi&quot;&gt;modus-operandi&lt;/option&gt;&lt;option value=&quot;modus-vivendi&quot;&gt;modus-vivendi&lt;/option&gt;&gt;seller-ui&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;iframe id=&quot;view&quot; src=&quot;/sell&quot; title=&quot;seller-ui page&quot;&gt;&lt;/iframe&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>Run locally</span>
+      <button type="button" class="copy-btn" data-copy="run-cmd">Copy command</button>
+    </div>
+    <pre id="run-cmd">git clone https://github.com/SORNISITH/seller-ui.git
+cd seller-ui
+go run ./example
+# Open http://127.0.0.1:8134</pre>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="main">example/main.go</button>
+        <button type="button" class="tab" data-tab="second">example/index.html</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="copy-btn" data-copy="code-main">Copy main.go</button>
+        <button type="button" class="copy-btn" data-copy="code-second">Copy index.html</button>
+      </div>
+    </div>
+    <div class="code-wrap" data-pane="main"><pre id="code-main">// Demo of seller-ui: go run ./example, then open http://127.0.0.1:8134
+package main
+
+import (
+	_ &quot;embed&quot;
+	&quot;html/template&quot;
+	&quot;log&quot;
+	&quot;net/http&quot;
+	&quot;sync&quot;
+
+	sellerui &quot;github.com/SORNISITH/seller-ui&quot;
+	themeui &quot;github.com/SORNISITH/theme-ui&quot;
+	&quot;github.com/gin-gonic/gin&quot;
+)
+
+//go:embed index.html
+var pageText string
+
+var page = template.Must(template.New(&quot;page&quot;).Parse(pageText))
+
+// check [Private]: stops the demo on a setup error.
+func check(err error) {
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func main() {
+	var mu sync.Mutex
+	shop := gin.H{
+		&quot;id&quot;: &quot;demo&quot;, &quot;slug&quot;: &quot;sok-tea&quot;, &quot;name&quot;: &quot;Sok Tea House&quot;, &quot;phone&quot;: &quot;012 345 678&quot;,
+		&quot;province&quot;: &quot;Phnom Penh&quot;, &quot;address&quot;: &quot;Street 271&quot;, &quot;status&quot;: &quot;open&quot;, &quot;fee&quot;: 300,
+		&quot;balance&quot;: 1200, &quot;sells&quot;: true, &quot;near_cents&quot;: 150, &quot;far_cents&quot;: 250,
+	}
+
+	r := gin.New()
+	check(themeui.New(themeui.Config{Router: r, Pick: func(c *gin.Context) themeui.Theme {
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		return theme
+	}}).Init())
+	r.GET(&quot;/&quot;, func(c *gin.Context) {
+		if name, set := c.GetQuery(&quot;theme&quot;); set {
+			if theme, ok := themeui.Find(name); ok {
+				c.SetCookie(&quot;theme&quot;, theme.Name, 0, &quot;/&quot;, &quot;&quot;, false, true)
+			} else {
+				c.SetCookie(&quot;theme&quot;, &quot;&quot;, -1, &quot;/&quot;, &quot;&quot;, false, true)
+			}
+			c.Redirect(http.StatusSeeOther, &quot;/&quot;)
+			return
+		}
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		c.Header(&quot;Content-Type&quot;, &quot;text/html; charset=utf-8&quot;)
+		if err := page.Execute(c.Writer, gin.H{&quot;Themes&quot;: themeui.Themes, &quot;Theme&quot;: theme}); err != nil {
+			log.Print(err)
+		}
+	})
+
+	api := r.Group(&quot;/api/sellers&quot;)
+	api.GET(&quot;/me&quot;, func(c *gin.Context) {
+		mu.Lock()
+		defer mu.Unlock()
+		c.JSON(http.StatusOK, shop)
+	})
+	api.PUT(&quot;/me&quot;, func(c *gin.Context) {
+		var in map[string]any
+		if err := c.ShouldBindJSON(&amp;in); err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{&quot;error&quot;: &quot;invalid body&quot;})
+			return
+		}
+		mu.Lock()
+		defer mu.Unlock()
+		for k, v := range in {
+			shop[k] = v
+		}
+		c.JSON(http.StatusOK, shop)
+	})
+	api.GET(&quot;/me/money&quot;, func(c *gin.Context) {
+		c.JSON(http.StatusOK, []gin.H{{&quot;kind&quot;: &quot;topup&quot;, &quot;cents&quot;: 1500, &quot;note&quot;: &quot;Initial balance&quot;}, {&quot;kind&quot;: &quot;fee&quot;, &quot;cents&quot;: -300, &quot;note&quot;: &quot;Order #1&quot;}})
+	})
+	api.GET(&quot;/admin&quot;, func(c *gin.Context) {
+		mu.Lock()
+		defer mu.Unlock()
+		c.JSON(http.StatusOK, gin.H{&quot;shops&quot;: []gin.H{shop}, &quot;income&quot;: 300})
+	})
+	api.GET(&quot;/admin/:id/money&quot;, func(c *gin.Context) {
+		c.JSON(http.StatusOK, []gin.H{{&quot;kind&quot;: &quot;topup&quot;, &quot;cents&quot;: 1500, &quot;note&quot;: &quot;Initial balance&quot;}, {&quot;kind&quot;: &quot;fee&quot;, &quot;cents&quot;: -300, &quot;note&quot;: &quot;Order #1&quot;}})
+	})
+
+	check(sellerui.New(sellerui.Config{Prefix: &quot;/sell&quot;, Provinces: sellerui.Cambodia}).Mount(r, &quot;/api/sellers&quot;, &quot;/login&quot;, &quot;USD&quot;, 300, 500, false, false, true))
+	check(r.Run(&quot;127.0.0.1:8134&quot;))
+}
+</pre></div>
+    <div class="code-wrap hidden" data-pane="second"><pre id="code-second">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;seller-ui example&lt;/title&gt;
+&lt;style&gt;
+html,body{height:100%;margin:0;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+body{display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+.bar h1{font-size:1rem;margin:0}
+.nav{display:flex;gap:.5rem;align-items:center}
+button,select{font:inherit;padding:.3rem .6rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0);cursor:pointer}
+iframe{flex:1;width:100%;border:0;background:var(--nz-bg,#f2f2f2)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;h1&gt;seller-ui (simulated sellers API)&lt;/h1&gt;
+  &lt;div class=&quot;nav&quot;&gt;
+    &lt;button onclick=&quot;view.src=&#x27;/sell&#x27;&quot;&gt;Seller&lt;/button&gt;
+    &lt;button onclick=&quot;view.src=&#x27;/sell/admin&#x27;&quot;&gt;Admin&lt;/button&gt;
+    &lt;label&gt;Theme &lt;select onchange=&quot;location=&#x27;/?theme=&#x27;+this.value&quot;&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;{{range .Themes}}&lt;option value=&quot;{{.Name}}&quot; {{if eq .Name $.Theme.Name}}selected{{end}}&gt;{{.Name}}&lt;/option&gt;{{end}}&lt;/select&gt;&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;iframe id=&quot;view&quot; src=&quot;/sell&quot; title=&quot;seller-ui page&quot;&gt;&lt;/iframe&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+  </section>
+</main>
+<footer>
+  <span>Nz Dev · seller-ui example</span>
+  <a href="/example/">All 77 examples</a>
+  <a href="https://github.com/SORNISITH/seller-ui">GitHub</a>
+</footer>
+<script src="/example/app.js" defer></script>
+</body>
+</html>

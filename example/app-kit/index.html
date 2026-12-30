@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>app-kit example — NZ GO MODULE</title>
+<meta name="description" content="Connects database, login, roles, email, jobs, image storage, limits, error alerts and the daily backup. The settings come from `.env`. The app templates use it, your app has only its own code.">
+<link rel="stylesheet" href="/example/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">NZ <b>GO</b> MODULE</a>
+  <a href="/example/">All examples</a>
+  <a href="/nz-modules/">Modules</a>
+  <a href="https://github.com/SORNISITH/app-kit/tree/main/example">Source</a>
+</header>
+<main>
+  <section class="head">
+    <div>
+      <h1>app-kit: The start of every app template</h1>
+      <p>Connects database, login, roles, email, jobs, image storage, limits, error alerts and the daily backup. The settings come from `.env`. The app templates use it, your app has only its own code.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/nz-modules/modules/app-kit/">Module docs</a>
+      <a class="btn" href="https://github.com/SORNISITH/app-kit">GitHub repo</a>
+      <a class="btn primary" href="https://github.com/SORNISITH/app-kit/tree/main/example">example/ source</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>UI Preview <span class="note">(static preview — run locally for live Go endpoints)</span></span>
+      <div class="controls">
+        <label for="theme-select">theme-ui:</label>
+        <select id="theme-select"><option value="default">default</option><option value="gruvbox-dark">gruvbox-dark</option><option value="gruvbox-light">gruvbox-light</option><option value="nord">nord</option><option value="dracula">dracula</option><option value="tokyo-night">tokyo-night</option><option value="catppuccin-mocha">catppuccin-mocha</option><option value="catppuccin-latte">catppuccin-latte</option><option value="solarized-dark">solarized-dark</option><option value="solarized-light">solarized-light</option><option value="one-dark">one-dark</option><option value="kanagawa">kanagawa</option><option value="everforest">everforest</option><option value="rose-pine">rose-pine</option><option value="zenburn">zenburn</option><option value="modus-operandi">modus-operandi</option><option value="modus-vivendi">modus-vivendi</option></select>
+      </div>
+    </div>
+    <iframe id="preview" class="preview" title="app-kit preview" sandbox="allow-same-origin allow-forms" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;app-kit example&lt;/title&gt;
+&lt;style&gt;
+html,body{height:100%;margin:0;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+body{display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+.bar h1{font-size:1rem;margin:0}
+.nav{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+button,select{font:inherit;padding:.3rem .6rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0);cursor:pointer}
+.meta{padding:.4rem 1rem;font-size:.9rem;color:var(--nz-muted,#636363);background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+iframe{flex:1;width:100%;border:0;background:var(--nz-bg,#f2f2f2)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;h1&gt;app-kit (app-kit · sqlite (in-memory) :memory:)&lt;/h1&gt;
+  &lt;div class=&quot;nav&quot;&gt;
+    &lt;button type=&quot;button&quot; data-open=&quot;/login&quot;&gt;Login&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-open=&quot;/register&quot;&gt;Register&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-open=&quot;/admin/roles&quot;&gt;Roles&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-open=&quot;/admin/monitor&quot;&gt;Monitor&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-open=&quot;/settings-dev&quot;&gt;Settings&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-open=&quot;/healthz&quot;&gt;Healthz&lt;/button&gt;
+    &lt;label&gt;Theme &lt;select id=&quot;theme&quot;&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;&lt;option value=&quot;default&quot;&gt;default&lt;/option&gt;&lt;option value=&quot;gruvbox-dark&quot;&gt;gruvbox-dark&lt;/option&gt;&lt;option value=&quot;gruvbox-light&quot;&gt;gruvbox-light&lt;/option&gt;&lt;option value=&quot;nord&quot;&gt;nord&lt;/option&gt;&lt;option value=&quot;dracula&quot;&gt;dracula&lt;/option&gt;&lt;option value=&quot;tokyo-night&quot;&gt;tokyo-night&lt;/option&gt;&lt;option value=&quot;catppuccin-mocha&quot;&gt;catppuccin-mocha&lt;/option&gt;&lt;option value=&quot;catppuccin-latte&quot;&gt;catppuccin-latte&lt;/option&gt;&lt;option value=&quot;solarized-dark&quot;&gt;solarized-dark&lt;/option&gt;&lt;option value=&quot;solarized-light&quot;&gt;solarized-light&lt;/option&gt;&lt;option value=&quot;one-dark&quot;&gt;one-dark&lt;/option&gt;&lt;option value=&quot;kanagawa&quot;&gt;kanagawa&lt;/option&gt;&lt;option value=&quot;everforest&quot;&gt;everforest&lt;/option&gt;&lt;option value=&quot;rose-pine&quot;&gt;rose-pine&lt;/option&gt;&lt;option value=&quot;zenburn&quot;&gt;zenburn&lt;/option&gt;&lt;option value=&quot;modus-operandi&quot;&gt;modus-operandi&lt;/option&gt;&lt;option value=&quot;modus-vivendi&quot;&gt;modus-vivendi&lt;/option&gt;&gt;app-kit&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;meta&quot;&gt;Demo admin: admin@example.com / demo-password-1234 · URL: http://127.0.0.1:8171&lt;/div&gt;
+&lt;iframe id=&quot;view&quot; src=&quot;/login&quot; title=&quot;app-kit page&quot;&gt;&lt;/iframe&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>Run locally</span>
+      <button type="button" class="copy-btn" data-copy="run-cmd">Copy command</button>
+    </div>
+    <pre id="run-cmd">git clone https://github.com/SORNISITH/app-kit.git
+cd app-kit
+go run ./example
+# Open http://127.0.0.1:8171</pre>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="main">example/main.go</button>
+        <button type="button" class="tab" data-tab="second">example/index.html</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="copy-btn" data-copy="code-main">Copy main.go</button>
+        <button type="button" class="copy-btn" data-copy="code-second">Copy index.html</button>
+      </div>
+    </div>
+    <div class="code-wrap" data-pane="main"><pre id="code-main">// Demo of app-kit: go run ./example, then open http://localhost:8171
+package main
+
+import (
+	&quot;context&quot;
+	_ &quot;embed&quot;
+	&quot;html/template&quot;
+	&quot;log&quot;
+	&quot;net/http&quot;
+	&quot;os&quot;
+
+	appkit &quot;github.com/SORNISITH/app-kit&quot;
+	themeui &quot;github.com/SORNISITH/theme-ui&quot;
+	&quot;github.com/gin-gonic/gin&quot;
+)
+
+//go:embed index.html
+var pageText string
+
+var page = template.Must(template.New(&quot;page&quot;).Parse(pageText))
+
+// check [Private]: stops the demo on a setup error.
+func check(err error) {
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func main() {
+	dataDir, err := os.MkdirTemp(&quot;&quot;, &quot;app-kit-example-&quot;)
+	check(err)
+	defer os.RemoveAll(dataDir)
+
+	_ = os.Setenv(&quot;APP_NAME&quot;, &quot;App Kit Demo&quot;)
+	_ = os.Setenv(&quot;DB_DIALECT&quot;, &quot;sqlite&quot;)
+	_ = os.Setenv(&quot;DB_DSN&quot;, &quot;:memory:&quot;)
+	_ = os.Setenv(&quot;SESSION_KEY&quot;, &quot;0123456789abcdef0123456789abcdef&quot;)
+	_ = os.Setenv(&quot;PUBLIC_BASE_URL&quot;, &quot;http://localhost:8171&quot;)
+	_ = os.Setenv(&quot;ADMIN_EMAILS&quot;, &quot;admin@example.com&quot;)
+	_ = os.Setenv(&quot;ADMIN_PASSWORD&quot;, &quot;demo-password-1234&quot;)
+	_ = os.Setenv(&quot;DATA_DIR&quot;, dataDir)
+
+	kit, err := appkit.New(appkit.Config{
+		Name:    &quot;App Kit Demo&quot;,
+		Welcome: &quot;/&quot;,
+		Monitor: true,
+		BeforeLogin: func(k *appkit.Kit) error {
+			return themeui.New(themeui.Config{Router: k.Router, Pick: func(c *gin.Context) themeui.Theme {
+				name, _ := c.Cookie(&quot;theme&quot;)
+				theme, _ := themeui.Find(name)
+				return theme
+			}}).Init()
+		},
+	})
+	check(err)
+	defer func() { _ = kit.Close(context.Background()) }()
+
+	kit.Router.GET(&quot;/demo.js&quot;, func(c *gin.Context) {
+		c.Data(http.StatusOK, &quot;text/javascript; charset=utf-8&quot;, []byte(
+			&quot;document.getElementById(&#x27;theme&#x27;).addEventListener(&#x27;change&#x27;,function(){location=&#x27;/?theme=&#x27;+encodeURIComponent(this.value)})\n&quot;+
+				&quot;for(const b of document.querySelectorAll(&#x27;[data-open]&#x27;))b.addEventListener(&#x27;click&#x27;,function(){document.getElementById(&#x27;view&#x27;).src=this.dataset.open})\n&quot;,
+		))
+	})
+	kit.Router.GET(&quot;/&quot;, func(c *gin.Context) {
+		if name, set := c.GetQuery(&quot;theme&quot;); set {
+			if theme, ok := themeui.Find(name); ok {
+				c.SetCookie(&quot;theme&quot;, theme.Name, 0, &quot;/&quot;, &quot;&quot;, false, true)
+			} else {
+				c.SetCookie(&quot;theme&quot;, &quot;&quot;, -1, &quot;/&quot;, &quot;&quot;, false, true)
+			}
+			c.Redirect(http.StatusSeeOther, &quot;/&quot;)
+			return
+		}
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		c.Header(&quot;Content-Type&quot;, &quot;text/html; charset=utf-8&quot;)
+		if err := page.Execute(c.Writer, gin.H{
+			&quot;Themes&quot;:  themeui.Themes,
+			&quot;Theme&quot;:   theme,
+			&quot;Name&quot;:    kit.Name,
+			&quot;Dialect&quot;: kit.DB.Dialect,
+			&quot;URL&quot;:     kit.URL,
+		}); err != nil {
+			log.Print(err)
+		}
+	})
+	check(kit.Start(nil))
+	check(kit.Router.Run(&quot;127.0.0.1:8171&quot;))
+}
+</pre></div>
+    <div class="code-wrap hidden" data-pane="second"><pre id="code-second">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;app-kit example&lt;/title&gt;
+&lt;style&gt;
+html,body{height:100%;margin:0;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+body{display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+.bar h1{font-size:1rem;margin:0}
+.nav{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+button,select{font:inherit;padding:.3rem .6rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0);cursor:pointer}
+.meta{padding:.4rem 1rem;font-size:.9rem;color:var(--nz-muted,#636363);background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+iframe{flex:1;width:100%;border:0;background:var(--nz-bg,#f2f2f2)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;h1&gt;app-kit ({{.Name}} · {{.Dialect}} :memory:)&lt;/h1&gt;
+  &lt;div class=&quot;nav&quot;&gt;
+    &lt;button type=&quot;button&quot; data-open=&quot;/login&quot;&gt;Login&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-open=&quot;/register&quot;&gt;Register&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-open=&quot;/admin/roles&quot;&gt;Roles&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-open=&quot;/admin/monitor&quot;&gt;Monitor&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-open=&quot;/settings-dev&quot;&gt;Settings&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-open=&quot;/healthz&quot;&gt;Healthz&lt;/button&gt;
+    &lt;label&gt;Theme &lt;select id=&quot;theme&quot;&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;{{range .Themes}}&lt;option value=&quot;{{.Name}}&quot; {{if eq .Name $.Theme.Name}}selected{{end}}&gt;{{.Name}}&lt;/option&gt;{{end}}&lt;/select&gt;&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;meta&quot;&gt;Demo admin: admin@example.com / demo-password-1234 · URL: {{.URL}}&lt;/div&gt;
+&lt;iframe id=&quot;view&quot; src=&quot;/login&quot; title=&quot;app-kit page&quot;&gt;&lt;/iframe&gt;
+&lt;script src=&quot;/demo.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+  </section>
+</main>
+<footer>
+  <span>Nz Dev · app-kit example</span>
+  <a href="/example/">All 77 examples</a>
+  <a href="https://github.com/SORNISITH/app-kit">GitHub</a>
+</footer>
+<script src="/example/app.js" defer></script>
+</body>
+</html>

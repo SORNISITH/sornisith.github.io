@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>htmx-api example — NZ GO MODULE</title>
+<meta name="description" content="Serves self-hosted htmx 4.0.2 and provides Gin request/response helpers and `html/template` functions. Works with `guard-api` CSP `Scripts: []string{&quot;&#x27;self&#x27;&quot;}` without a CDN or inline scripts.">
+<link rel="stylesheet" href="/example/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">NZ <b>GO</b> MODULE</a>
+  <a href="/example/">All examples</a>
+  <a href="/nz-modules/">Modules</a>
+  <a href="https://github.com/SORNISITH/htmx-api/tree/main/example">Source</a>
+</header>
+<main>
+  <section class="head">
+    <div>
+      <h1>htmx-api: htmx 4 server and helpers for Gin</h1>
+      <p>Serves self-hosted htmx 4.0.2 and provides Gin request/response helpers and `html/template` functions. Works with `guard-api` CSP `Scripts: []string{&quot;&#x27;self&#x27;&quot;}` without a CDN or inline scripts.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/nz-modules/modules/htmx-api/">Module docs</a>
+      <a class="btn" href="https://github.com/SORNISITH/htmx-api">GitHub repo</a>
+      <a class="btn primary" href="https://github.com/SORNISITH/htmx-api/tree/main/example">example/ source</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>UI Preview <span class="note">(static preview — run locally for live Go endpoints)</span></span>
+      <div class="controls">
+        <label for="theme-select">theme-ui:</label>
+        <select id="theme-select"><option value="default">default</option><option value="gruvbox-dark">gruvbox-dark</option><option value="gruvbox-light">gruvbox-light</option><option value="nord">nord</option><option value="dracula">dracula</option><option value="tokyo-night">tokyo-night</option><option value="catppuccin-mocha">catppuccin-mocha</option><option value="catppuccin-latte">catppuccin-latte</option><option value="solarized-dark">solarized-dark</option><option value="solarized-light">solarized-light</option><option value="one-dark">one-dark</option><option value="kanagawa">kanagawa</option><option value="everforest">everforest</option><option value="rose-pine">rose-pine</option><option value="zenburn">zenburn</option><option value="modus-operandi">modus-operandi</option><option value="modus-vivendi">modus-vivendi</option></select>
+      </div>
+    </div>
+    <iframe id="preview" class="preview" title="htmx-api preview" sandbox="allow-same-origin allow-forms" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;htmx-api Example&lt;/title&gt;
+  &lt;meta name=&quot;htmx-config&quot; content=&quot;{&amp;#34;mode&amp;#34;:&amp;#34;same-origin&amp;#34;}&quot;&gt;
+  
+  &lt;style&gt;
+  body{margin:0;padding:1rem;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+  main{max-width:52rem;margin:auto}
+  .bar{display:flex;justify-content:flex-end}
+  button,input,select{font:inherit;padding:.4rem .6rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+  button{background:var(--nz-primary,#1f5fa8);color:var(--nz-on-primary,#fff);border-color:var(--nz-primary,#1f5fa8);cursor:pointer}
+  a{color:var(--nz-primary,#1f5fa8)}
+  fieldset,pre{border:var(--nz-border,1px solid #ccc);border-radius:var(--nz-round,0);background:var(--nz-panel,#fff)}
+  pre{padding:.6rem;white-space:pre-wrap}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;div class=&quot;bar&quot;&gt;
+    &lt;label&gt;Theme &lt;select&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;&lt;option value=&quot;default&quot; &gt;default&lt;/option&gt;&lt;option value=&quot;gruvbox-dark&quot; &gt;gruvbox-dark&lt;/option&gt;&lt;option value=&quot;gruvbox-light&quot; &gt;gruvbox-light&lt;/option&gt;&lt;option value=&quot;nord&quot; &gt;nord&lt;/option&gt;&lt;option value=&quot;dracula&quot; &gt;dracula&lt;/option&gt;&lt;option value=&quot;tokyo-night&quot; &gt;tokyo-night&lt;/option&gt;&lt;option value=&quot;catppuccin-mocha&quot; &gt;catppuccin-mocha&lt;/option&gt;&lt;option value=&quot;catppuccin-latte&quot; &gt;catppuccin-latte&lt;/option&gt;&lt;option value=&quot;solarized-dark&quot; &gt;solarized-dark&lt;/option&gt;&lt;option value=&quot;solarized-light&quot; &gt;solarized-light&lt;/option&gt;&lt;option value=&quot;one-dark&quot; &gt;one-dark&lt;/option&gt;&lt;option value=&quot;kanagawa&quot; &gt;kanagawa&lt;/option&gt;&lt;option value=&quot;everforest&quot; &gt;everforest&lt;/option&gt;&lt;option value=&quot;rose-pine&quot; &gt;rose-pine&lt;/option&gt;&lt;option value=&quot;zenburn&quot; &gt;zenburn&lt;/option&gt;&lt;option value=&quot;modus-operandi&quot; &gt;modus-operandi&lt;/option&gt;&lt;option value=&quot;modus-vivendi&quot; &gt;modus-vivendi&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;h1&gt;htmx-api Example (htmx 4.0.2)&lt;/h1&gt;
+  &lt;p&gt;Serving &lt;a href=&quot;/js/htmx.min.js&quot;&gt;/js/htmx.min.js&lt;/a&gt; and &lt;a href=&quot;/js/config.json&quot;&gt;/js/config.json&lt;/a&gt;.&lt;/p&gt;
+  
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Last Request Info (&lt;code&gt;htmxapi.Request(c)&lt;/code&gt;)&lt;/legend&gt;
+    &lt;pre id=&quot;log&quot;&gt;Click any button below to see what htmx sent and what htmx-api did.&lt;/pre&gt;
+  &lt;/fieldset&gt;
+  &lt;br&gt;
+
+  &lt;h2&gt;1. Swap part of a page vs swap whole page&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;button id=&quot;btn-part&quot; hx-get=&quot;/&quot; hx-target=&quot;#part-out&quot;&gt;Swap ONLY #part-out (partial)&lt;/button&gt;
+    &lt;a href=&quot;/page-two&quot; hx-boost=&quot;true&quot;&gt;Swap whole body to Page Two (hx-boost)&lt;/a&gt;
+    &lt;a href=&quot;/page-two&quot;&gt;Normal browser link to Page Two&lt;/a&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;part-out&quot;&gt;[#part-out]&lt;/div&gt;
+  &lt;hr&gt;
+
+  &lt;h2&gt;2. Swap modes (innerHTML, outerHTML, beforeend, remove)&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;button hx-get=&quot;/swap/inner&quot; hx-target=&quot;#inner-box&quot; hx-swap=&quot;innerHTML&quot;&gt;Swap innerHTML&lt;/button&gt;
+    &lt;button hx-get=&quot;/swap/outer&quot; hx-target=&quot;#outer-box&quot; hx-swap=&quot;outerHTML&quot;&gt;Swap outerHTML&lt;/button&gt;
+    &lt;button hx-post=&quot;/swap/append&quot; hx-target=&quot;#list&quot; hx-swap=&quot;beforeend&quot;&gt;Append item (beforeend)&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;inner-box&quot;&gt;[#inner-box]&lt;/div&gt;
+  &lt;div id=&quot;outer-box&quot;&gt;[#outer-box]&lt;/div&gt;
+  &lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+  &lt;hr&gt;
+
+  &lt;h2&gt;3. Swap multiple parts at once (&amp;lt;hx-partial&amp;gt; + hx-swap-oob)&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;button hx-post=&quot;/demo/multi&quot; hx-target=&quot;#multi-out&quot;&gt;Update main + badge + OOB&lt;/button&gt;
+    Badge (#partial-badge): &lt;b id=&quot;partial-badge&quot;&gt;0&lt;/b&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;multi-out&quot;&gt;[#multi-out]&lt;/div&gt;
+  &lt;div id=&quot;oob-box&quot;&gt;[#oob-box]&lt;/div&gt;
+  &lt;hr&gt;
+
+  &lt;h2&gt;4. Server overrides target / swap / select&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;button hx-post=&quot;/demo/retarget&quot; hx-target=&quot;#origin-box&quot;&gt;Retarget + Reswap (server moves swap to #override-box)&lt;/button&gt;
+    &lt;button hx-get=&quot;/demo/reselect&quot; hx-target=&quot;#origin-box&quot;&gt;Reselect (server keeps only #pick-me)&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;origin-box&quot;&gt;[#origin-box]&lt;/div&gt;
+  &lt;div id=&quot;override-box&quot;&gt;[#override-box]&lt;/div&gt;
+  &lt;hr&gt;
+
+  &lt;h2&gt;5. URL &amp;amp; Navigation (PushURL, ReplaceURL, Redirect, Location)&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;button hx-post=&quot;/demo/push-url&quot; hx-target=&quot;#nav-out&quot;&gt;PushURL (/items/42)&lt;/button&gt;
+    &lt;button hx-post=&quot;/demo/replace-url&quot; hx-target=&quot;#nav-out&quot;&gt;ReplaceURL (/)&lt;/button&gt;
+    &lt;button hx-post=&quot;/demo/redirect&quot;&gt;Redirect&lt;/button&gt;
+    &lt;button hx-post=&quot;/demo/location&quot;&gt;Location (client-side)&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;nav-out&quot;&gt;[#nav-out]&lt;/div&gt;
+  &lt;hr&gt;
+
+  &lt;h2&gt;6. Events, Status 422, NoSwap (204), RequireHTMX, hxAction&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;button hx-post=&quot;/demo/trigger&quot; hx-target=&quot;#event-out&quot;&gt;Fire HX-Trigger&lt;/button&gt;
+    &lt;button hx-post=&quot;/demo/noswap&quot; hx-target=&quot;#event-out&quot;&gt;NoSwap (204)&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;event-out&quot;&gt;[#event-out]&lt;/div&gt;
+  &lt;div id=&quot;ping-out&quot; hx-get=&quot;/demo/ping-listener&quot; hx-target=&quot;#ping-out&quot; hx-trigger=&quot;demo:ping from:body&quot;&gt;[waiting for demo:ping]&lt;/div&gt;
+
+  &lt;form hx-post=&quot;/demo/status&quot; hx-target=&quot;#status-out&quot; hx-status:422=&quot;target:#status-err&quot;&gt;
+    &lt;input name=&quot;code&quot; placeholder=&quot;empty = 422, text = 200&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Test hx-status:422&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;div id=&quot;status-err&quot;&gt;&lt;/div&gt;
+  &lt;div id=&quot;status-out&quot;&gt;[#status-out]&lt;/div&gt;
+
+  &lt;p&gt;
+    &lt;button hx-get=&quot;/demo/only-htmx&quot; hx-target=&quot;#guard-out&quot;&gt;Call RequireHTMX via htmx&lt;/button&gt;
+    &lt;a href=&quot;/demo/only-htmx&quot; target=&quot;_blank&quot;&gt;Open RequireHTMX directly (400 JSON)&lt;/a&gt;
+    &lt;button hx-action=&quot;/demo/action&quot; hx-method=&quot;POST&quot; hx-target=&quot;#guard-out&quot; hx-vals=&quot;{&amp;#34;draft&amp;#34;:true}&quot; hx-headers=&quot;{&amp;#34;X-Demo&amp;#34;:&amp;#34;htmx4&amp;#34;}&quot;&gt;Test hxAction + hxVals + hxHeaders&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;guard-out&quot;&gt;[#guard-out]&lt;/div&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>Run locally</span>
+      <button type="button" class="copy-btn" data-copy="run-cmd">Copy command</button>
+    </div>
+    <pre id="run-cmd">git clone https://github.com/SORNISITH/htmx-api.git
+cd htmx-api
+go run ./example
+# Open http://127.0.0.1:8080</pre>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="main">example/main.go</button>
+        <button type="button" class="tab" data-tab="second">example/main_test.go</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="copy-btn" data-copy="code-main">Copy main.go</button>
+        <button type="button" class="copy-btn" data-copy="code-second">Copy main_test.go</button>
+      </div>
+    </div>
+    <div class="code-wrap" data-pane="main"><pre id="code-main">package main
+
+import (
+	&quot;bytes&quot;
+	&quot;fmt&quot;
+	&quot;html&quot;
+	&quot;html/template&quot;
+	&quot;log&quot;
+	&quot;net/http&quot;
+	&quot;strings&quot;
+	&quot;sync/atomic&quot;
+
+	htmxapi &quot;github.com/SORNISITH/htmx-api&quot;
+	themeui &quot;github.com/SORNISITH/theme-ui&quot;
+	&quot;github.com/gin-gonic/gin&quot;
+)
+
+// main [Private]: starts the htmx-api example server.
+func main() {
+	r, err := newRouter()
+	if err != nil {
+		log.Fatal(err)
+	}
+	log.Println(&quot;open http://127.0.0.1:8080&quot;)
+	log.Fatal(r.Run(&quot;127.0.0.1:8080&quot;))
+}
+
+// newRouter [Private]: mounts plain HTML routes showing each htmx and htmx-api behavior.
+func newRouter() (*gin.Engine, error) {
+	r := gin.Default()
+	if err := themeui.New(themeui.Config{Router: r, Pick: func(c *gin.Context) themeui.Theme {
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		return theme
+	}}).Init(); err != nil {
+		return nil, err
+	}
+	hx := htmxapi.New(htmxapi.Config{
+		Router:   r,
+		AutoVary: true,
+	})
+	if err := hx.Init(); err != nil {
+		return nil, err
+	}
+
+	var count atomic.Int64
+	page := template.Must(template.New(&quot;home&quot;).Funcs(hx.Funcs()).Parse(homeHTML))
+	pageTwo := template.Must(template.New(&quot;two&quot;).Parse(pageTwoHTML))
+
+	renderHome := func(c *gin.Context, notice string) {
+		var buf bytes.Buffer
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		err := page.Execute(&amp;buf, gin.H{
+			&quot;Count&quot;:       count.Load(),
+			&quot;Notice&quot;:      notice,
+			&quot;Themes&quot;:      themeui.Themes,
+			&quot;Theme&quot;:       theme,
+			&quot;DemoVals&quot;:    map[string]any{&quot;draft&quot;: true},
+			&quot;DemoHeaders&quot;: map[string]string{&quot;X-Demo&quot;: &quot;htmx4&quot;},
+		})
+		if err != nil {
+			c.String(http.StatusInternalServerError, err.Error())
+			return
+		}
+		c.Data(http.StatusOK, &quot;text/html; charset=utf-8&quot;, buf.Bytes())
+	}
+
+	// Swap whole page (browser / hx-boost) vs swap part of page (htmx target).
+	r.GET(&quot;/&quot;, func(c *gin.Context) {
+		if name, set := c.GetQuery(&quot;theme&quot;); set &amp;&amp; c.GetHeader(&quot;HX-Request&quot;) != &quot;true&quot; {
+			if theme, ok := themeui.Find(name); ok {
+				c.SetCookie(&quot;theme&quot;, theme.Name, 0, &quot;/&quot;, &quot;&quot;, false, true)
+			} else {
+				c.SetCookie(&quot;theme&quot;, &quot;&quot;, -1, &quot;/&quot;, &quot;&quot;, false, true)
+			}
+			c.Redirect(http.StatusSeeOther, &quot;/&quot;)
+			return
+		}
+		notice := &quot;&quot;
+		if from := c.Query(&quot;from&quot;); from != &quot;&quot; {
+			notice = &quot;Loaded via &quot; + from
+		}
+		htmxapi.Render(c, func(g *gin.Context) {
+			renderHome(g, notice)
+		}, func(g *gin.Context) {
+			n := count.Add(1)
+			htmxapi.Fragment(g, http.StatusOK,
+				fmt.Sprintf(`&lt;p&gt;Swapped ONLY this part of the page (#%d). Full HTML was skipped (&lt;code&gt;HX-Request-Type: partial&lt;/code&gt;).&lt;/p&gt;`, n)+
+					logPartial(g, &quot;htmxapi.Render -&gt; partial fragment&quot;))
+		})
+	})
+
+	r.GET(&quot;/page-two&quot;, func(c *gin.Context) {
+		htmxapi.Render(c, func(g *gin.Context) {
+			name, _ := g.Cookie(&quot;theme&quot;)
+			theme, _ := themeui.Find(name)
+			var buf bytes.Buffer
+			if err := pageTwo.Execute(&amp;buf, gin.H{&quot;Themes&quot;: themeui.Themes, &quot;Theme&quot;: theme}); err != nil {
+				g.String(http.StatusInternalServerError, err.Error())
+				return
+			}
+			g.Data(http.StatusOK, &quot;text/html; charset=utf-8&quot;, buf.Bytes())
+		}, func(g *gin.Context) {
+			htmxapi.Fragment(g, http.StatusOK,
+				`&lt;!doctype html&gt;&lt;html&gt;&lt;body&gt;&lt;h1&gt;Page Two (swapped whole body via hx-boost)&lt;/h1&gt;&lt;p&gt;Only body was swapped by htmx without full browser reload.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;/&quot; hx-boost=&quot;true&quot;&gt;Back to Page One&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;`)
+		})
+	})
+
+	// Swap modes: innerHTML, outerHTML, beforeend, afterbegin, delete.
+	r.GET(&quot;/swap/inner&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		n := count.Add(1)
+		htmxapi.Fragment(c, http.StatusOK,
+			fmt.Sprintf(`Replaced inner content (#%d).`, n)+logPartial(c, `hx-swap=&quot;innerHTML&quot;`))
+	})
+
+	r.GET(&quot;/swap/outer&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		n := count.Add(1)
+		htmxapi.Fragment(c, http.StatusOK,
+			fmt.Sprintf(`&lt;div id=&quot;outer-box&quot;&gt;&lt;b&gt;Replaced the whole #outer-box element (#%d).&lt;/b&gt; &lt;button hx-get=&quot;/swap/outer&quot; hx-target=&quot;#outer-box&quot; hx-swap=&quot;outerHTML&quot;&gt;Swap outerHTML again&lt;/button&gt;&lt;/div&gt;`, n)+
+				logPartial(c, `hx-swap=&quot;outerHTML&quot;`))
+	})
+
+	r.POST(&quot;/swap/append&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		n := count.Add(1)
+		htmxapi.Fragment(c, http.StatusOK,
+			fmt.Sprintf(`&lt;li&gt;Appended item #%d &lt;button hx-delete=&quot;/swap/item&quot; hx-target=&quot;closest li&quot; hx-swap=&quot;outerHTML swapEmpty:true&quot;&gt;Remove&lt;/button&gt;&lt;/li&gt;`, n)+
+				logPartial(c, `hx-swap=&quot;beforeend&quot;`))
+	})
+
+	r.DELETE(&quot;/swap/item&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		htmxapi.Fragment(c, http.StatusOK, logPartial(c, `hx-swap=&quot;outerHTML swapEmpty:true&quot; (removed row)`))
+	})
+
+	// Swap multiple parts at once: &lt;hx-partial&gt; + hx-swap-oob.
+	r.POST(&quot;/demo/multi&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		n := count.Add(1)
+		body := fmt.Sprintf(`&lt;p&gt;Main box updated (#%d).&lt;/p&gt;`, n) +
+			string(htmxapi.Partial(&quot;#partial-badge&quot;, &quot;innerHTML&quot;, fmt.Sprintf(&quot;%d&quot;, n))) +
+			string(htmxapi.OOB(&quot;oob-box&quot;, &quot;innerHTML&quot;, fmt.Sprintf(&quot;OOB box also updated (#%d).&quot;, n))) +
+			logPartial(c, &quot;htmxapi.Partial + htmxapi.OOB&quot;)
+		htmxapi.Fragment(c, http.StatusOK, body)
+	})
+
+	// Server overrides: Retarget, Reswap, Reselect.
+	r.POST(&quot;/demo/retarget&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		htmxapi.Retarget(c, &quot;#override-box&quot;)
+		htmxapi.Reswap(c, &quot;innerHTML&quot;)
+		htmxapi.Fragment(c, http.StatusOK,
+			`&lt;p&gt;Server sent &lt;code&gt;HX-Retarget: #override-box&lt;/code&gt; so it swapped here instead.&lt;/p&gt;`+
+				logPartial(c, &quot;htmxapi.Retarget + htmxapi.Reswap&quot;))
+	})
+
+	r.GET(&quot;/demo/reselect&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		htmxapi.Reselect(c, &quot;#pick-me&quot;)
+		htmxapi.Fragment(c, http.StatusOK,
+			`&lt;div&gt;&lt;p&gt;Ignored text&lt;/p&gt;&lt;p id=&quot;pick-me&quot;&gt;Only #pick-me was kept by &lt;code&gt;HX-Reselect&lt;/code&gt;.&lt;/p&gt;&lt;/div&gt;`+
+				logPartial(c, &quot;htmxapi.Reselect&quot;))
+	})
+
+	// URL &amp; navigation: PushURL, ReplaceURL, Redirect, Location.
+	r.POST(&quot;/demo/push-url&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		htmxapi.PushURL(c, &quot;/items/42&quot;)
+		htmxapi.Fragment(c, http.StatusOK,
+			`&lt;p&gt;URL changed to &lt;code&gt;/items/42&lt;/code&gt; without reloading.&lt;/p&gt;`+logPartial(c, &quot;htmxapi.PushURL&quot;))
+	})
+
+	r.POST(&quot;/demo/replace-url&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		htmxapi.ReplaceURL(c, &quot;/&quot;)
+		htmxapi.Fragment(c, http.StatusOK,
+			`&lt;p&gt;URL replaced back to &lt;code&gt;/&lt;/code&gt;.&lt;/p&gt;`+logPartial(c, &quot;htmxapi.ReplaceURL&quot;))
+	})
+
+	r.GET(&quot;/items/:id&quot;, func(c *gin.Context) {
+		renderHome(c, &quot;Direct page load at &quot;+html.EscapeString(c.Request.URL.Path))
+	})
+
+	r.POST(&quot;/demo/redirect&quot;, func(c *gin.Context) {
+		htmxapi.Redirect(c, &quot;/?from=htmxapi.Redirect&quot;)
+	})
+
+	r.POST(&quot;/demo/location&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		_ = htmxapi.Location(c, htmxapi.LocationOptions{
+			Path:   &quot;/?from=htmxapi.Location&quot;,
+			Target: &quot;body&quot;,
+		})
+		c.Status(http.StatusOK)
+	})
+
+	// Events, status codes, NoSwap, RequireHTMX, hxAction/hxMethod/hxVals/hxHeaders.
+	r.POST(&quot;/demo/trigger&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		_ = htmxapi.TriggerDetail(c, map[string]any{&quot;demo:ping&quot;: map[string]string{&quot;from&quot;: &quot;server&quot;}})
+		htmxapi.Fragment(c, http.StatusOK,
+			`&lt;p&gt;Fired &lt;code&gt;HX-Trigger: demo:ping&lt;/code&gt;.&lt;/p&gt;`+logPartial(c, &quot;htmxapi.TriggerDetail&quot;))
+	})
+
+	r.GET(&quot;/demo/ping-listener&quot;, func(c *gin.Context) {
+		n := count.Add(1)
+		htmxapi.Fragment(c, http.StatusOK, fmt.Sprintf(`Listener received &lt;code&gt;demo:ping&lt;/code&gt; (#%d).`, n))
+	})
+
+	r.POST(&quot;/demo/status&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		val := strings.TrimSpace(c.PostForm(&quot;code&quot;))
+		if val == &quot;&quot; {
+			htmxapi.Fragment(c, http.StatusUnprocessableEntity,
+				`&lt;p&gt;&lt;b&gt;422 error&lt;/b&gt; swapped into &lt;code&gt;#status-err&lt;/code&gt; via &lt;code&gt;hx-status:422&lt;/code&gt;.&lt;/p&gt;`+
+					logPartial(c, &quot;422 + hx-status:422&quot;))
+			return
+		}
+		htmxapi.Fragment(c, http.StatusOK,
+			fmt.Sprintf(`&lt;p&gt;200 OK: %s&lt;/p&gt;`, html.EscapeString(val))+
+				string(htmxapi.Partial(&quot;#status-err&quot;, &quot;innerHTML&quot;, &quot;&quot;))+
+				logPartial(c, &quot;200 OK&quot;))
+	})
+
+	r.POST(&quot;/demo/noswap&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		htmxapi.Trigger(c, &quot;demo:ping&quot;)
+		htmxapi.NoSwap(c)
+	})
+
+	r.GET(&quot;/demo/only-htmx&quot;, htmxapi.RequireHTMX(), func(c *gin.Context) {
+		htmxapi.Fragment(c, http.StatusOK,
+			`&lt;p&gt;Allowed because &lt;code&gt;HX-Request: true&lt;/code&gt; was sent.&lt;/p&gt;`+logPartial(c, &quot;htmxapi.RequireHTMX&quot;))
+	})
+
+	r.POST(&quot;/demo/action&quot;, htmxapi.RequireHTMX(&quot;/&quot;), func(c *gin.Context) {
+		htmxapi.Fragment(c, http.StatusOK,
+			fmt.Sprintf(`&lt;p&gt;Got draft=%s, header X-Demo=%s&lt;/p&gt;`,
+				html.EscapeString(c.PostForm(&quot;draft&quot;)), html.EscapeString(c.GetHeader(&quot;X-Demo&quot;)))+
+				logPartial(c, &quot;hxAction + hxMethod + hxVals + hxHeaders&quot;))
+	})
+
+	return r, nil
+}
+
+// logPartial [Private]: returns an &lt;hx-partial&gt; updating #log with the parsed htmx request info.
+func logPartial(c *gin.Context, action string) string {
+	info := htmxapi.Request(c)
+	return string(htmxapi.Partial(&quot;#log&quot;, &quot;innerHTML&quot;, fmt.Sprintf(
+		&quot;Action: %s\nHX-Request: %v | HX-Request-Type: %q | HX-Boosted: %v\nHX-Source: %q | HX-Target: %q | HX-Current-URL: %q&quot;,
+		html.EscapeString(action), info.IsHTMX, info.RequestType, info.Boosted, info.Source, info.Target, info.CurrentURL,
+	)))
+}
+
+const pageTwoHTML = `&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Page Two&lt;/title&gt;
+&lt;style&gt;body{margin:0;padding:1rem;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}a{color:var(--nz-primary,#1f5fa8)}select{font:inherit;padding:.3rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;div style=&quot;display:flex;justify-content:flex-end&quot;&gt;&lt;label&gt;Theme &lt;select onchange=&quot;location=&#x27;/?theme=&#x27;+this.value&quot;&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;{{range .Themes}}&lt;option value=&quot;{{.Name}}&quot; {{if eq .Name $.Theme.Name}}selected{{end}}&gt;{{.Name}}&lt;/option&gt;{{end}}&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;
+  &lt;h1&gt;Page Two&lt;/h1&gt;
+  &lt;p&gt;Full page load (non-htmx).&lt;/p&gt;
+  &lt;p&gt;&lt;a href=&quot;/&quot;&gt;Back&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+`
+
+const homeHTML = `&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;htmx-api Example&lt;/title&gt;
+  {{hxMeta}}
+  {{hxScript}}
+  &lt;style&gt;
+  body{margin:0;padding:1rem;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+  main{max-width:52rem;margin:auto}
+  .bar{display:flex;justify-content:flex-end}
+  button,input,select{font:inherit;padding:.4rem .6rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+  button{background:var(--nz-primary,#1f5fa8);color:var(--nz-on-primary,#fff);border-color:var(--nz-primary,#1f5fa8);cursor:pointer}
+  a{color:var(--nz-primary,#1f5fa8)}
+  fieldset,pre{border:var(--nz-border,1px solid #ccc);border-radius:var(--nz-round,0);background:var(--nz-panel,#fff)}
+  pre{padding:.6rem;white-space:pre-wrap}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;div class=&quot;bar&quot;&gt;
+    &lt;label&gt;Theme &lt;select onchange=&quot;location=&#x27;/?theme=&#x27;+this.value&quot;&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;{{range .Themes}}&lt;option value=&quot;{{.Name}}&quot; {{if eq .Name $.Theme.Name}}selected{{end}}&gt;{{.Name}}&lt;/option&gt;{{end}}&lt;/select&gt;&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;h1&gt;htmx-api Example (htmx 4.0.2)&lt;/h1&gt;
+  &lt;p&gt;Serving &lt;a href=&quot;/js/htmx.min.js&quot;&gt;/js/htmx.min.js&lt;/a&gt; and &lt;a href=&quot;/js/config.json&quot;&gt;/js/config.json&lt;/a&gt;.&lt;/p&gt;
+  {{if .Notice}}&lt;p&gt;&lt;b&gt;{{.Notice}}&lt;/b&gt;&lt;/p&gt;{{end}}
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Last Request Info (&lt;code&gt;htmxapi.Request(c)&lt;/code&gt;)&lt;/legend&gt;
+    &lt;pre id=&quot;log&quot;&gt;Click any button below to see what htmx sent and what htmx-api did.&lt;/pre&gt;
+  &lt;/fieldset&gt;
+  &lt;br&gt;
+
+  &lt;h2&gt;1. Swap part of a page vs swap whole page&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;button id=&quot;btn-part&quot; {{hxGet &quot;/&quot; &quot;#part-out&quot;}}&gt;Swap ONLY #part-out (partial)&lt;/button&gt;
+    &lt;a href=&quot;/page-two&quot; {{hxBoost}}&gt;Swap whole body to Page Two (hx-boost)&lt;/a&gt;
+    &lt;a href=&quot;/page-two&quot;&gt;Normal browser link to Page Two&lt;/a&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;part-out&quot;&gt;[#part-out]&lt;/div&gt;
+  &lt;hr&gt;
+
+  &lt;h2&gt;2. Swap modes (innerHTML, outerHTML, beforeend, remove)&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;button {{hxGet &quot;/swap/inner&quot; &quot;#inner-box&quot;}} {{hxSwap &quot;innerHTML&quot;}}&gt;Swap innerHTML&lt;/button&gt;
+    &lt;button {{hxGet &quot;/swap/outer&quot; &quot;#outer-box&quot;}} {{hxSwap &quot;outerHTML&quot;}}&gt;Swap outerHTML&lt;/button&gt;
+    &lt;button {{hxPost &quot;/swap/append&quot; &quot;#list&quot;}} {{hxSwap &quot;beforeend&quot;}}&gt;Append item (beforeend)&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;inner-box&quot;&gt;[#inner-box]&lt;/div&gt;
+  &lt;div id=&quot;outer-box&quot;&gt;[#outer-box]&lt;/div&gt;
+  &lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+  &lt;hr&gt;
+
+  &lt;h2&gt;3. Swap multiple parts at once (&amp;lt;hx-partial&amp;gt; + hx-swap-oob)&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;button {{hxPost &quot;/demo/multi&quot; &quot;#multi-out&quot;}}&gt;Update main + badge + OOB&lt;/button&gt;
+    Badge (#partial-badge): &lt;b id=&quot;partial-badge&quot;&gt;{{.Count}}&lt;/b&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;multi-out&quot;&gt;[#multi-out]&lt;/div&gt;
+  &lt;div id=&quot;oob-box&quot;&gt;[#oob-box]&lt;/div&gt;
+  &lt;hr&gt;
+
+  &lt;h2&gt;4. Server overrides target / swap / select&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;button {{hxPost &quot;/demo/retarget&quot; &quot;#origin-box&quot;}}&gt;Retarget + Reswap (server moves swap to #override-box)&lt;/button&gt;
+    &lt;button {{hxGet &quot;/demo/reselect&quot; &quot;#origin-box&quot;}}&gt;Reselect (server keeps only #pick-me)&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;origin-box&quot;&gt;[#origin-box]&lt;/div&gt;
+  &lt;div id=&quot;override-box&quot;&gt;[#override-box]&lt;/div&gt;
+  &lt;hr&gt;
+
+  &lt;h2&gt;5. URL &amp;amp; Navigation (PushURL, ReplaceURL, Redirect, Location)&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;button {{hxPost &quot;/demo/push-url&quot; &quot;#nav-out&quot;}}&gt;PushURL (/items/42)&lt;/button&gt;
+    &lt;button {{hxPost &quot;/demo/replace-url&quot; &quot;#nav-out&quot;}}&gt;ReplaceURL (/)&lt;/button&gt;
+    &lt;button {{hxPost &quot;/demo/redirect&quot;}}&gt;Redirect&lt;/button&gt;
+    &lt;button {{hxPost &quot;/demo/location&quot;}}&gt;Location (client-side)&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;nav-out&quot;&gt;[#nav-out]&lt;/div&gt;
+  &lt;hr&gt;
+
+  &lt;h2&gt;6. Events, Status 422, NoSwap (204), RequireHTMX, hxAction&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;button {{hxPost &quot;/demo/trigger&quot; &quot;#event-out&quot;}}&gt;Fire HX-Trigger&lt;/button&gt;
+    &lt;button {{hxPost &quot;/demo/noswap&quot; &quot;#event-out&quot;}}&gt;NoSwap (204)&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;event-out&quot;&gt;[#event-out]&lt;/div&gt;
+  &lt;div id=&quot;ping-out&quot; {{hxGet &quot;/demo/ping-listener&quot; &quot;#ping-out&quot;}} {{hxTrigger &quot;demo:ping from:body&quot;}}&gt;[waiting for demo:ping]&lt;/div&gt;
+
+  &lt;form {{hxPost &quot;/demo/status&quot; &quot;#status-out&quot;}} {{hxStatus &quot;422&quot; &quot;target:#status-err&quot;}}&gt;
+    &lt;input name=&quot;code&quot; placeholder=&quot;empty = 422, text = 200&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Test hx-status:422&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;div id=&quot;status-err&quot;&gt;&lt;/div&gt;
+  &lt;div id=&quot;status-out&quot;&gt;[#status-out]&lt;/div&gt;
+
+  &lt;p&gt;
+    &lt;button {{hxGet &quot;/demo/only-htmx&quot; &quot;#guard-out&quot;}}&gt;Call RequireHTMX via htmx&lt;/button&gt;
+    &lt;a href=&quot;/demo/only-htmx&quot; target=&quot;_blank&quot;&gt;Open RequireHTMX directly (400 JSON)&lt;/a&gt;
+    &lt;button {{hxAction &quot;/demo/action&quot;}} {{hxMethod &quot;POST&quot;}} {{hxTarget &quot;#guard-out&quot;}} {{hxVals .DemoVals}} {{hxHeaders .DemoHeaders}}&gt;Test hxAction + hxVals + hxHeaders&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;div id=&quot;guard-out&quot;&gt;[#guard-out]&lt;/div&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+`
+</pre></div>
+    <div class="code-wrap hidden" data-pane="second"><pre id="code-second">package main
+
+import (
+	&quot;net/http&quot;
+	&quot;net/http/httptest&quot;
+	&quot;strings&quot;
+	&quot;testing&quot;
+)
+
+func TestExampleShowcase(t *testing.T) {
+	r, err := newRouter()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Browser GET / serves full HTML page.
+	wHome := httptest.NewRecorder()
+	r.ServeHTTP(wHome, httptest.NewRequest(&quot;GET&quot;, &quot;/&quot;, nil))
+	if wHome.Code != http.StatusOK || !strings.Contains(wHome.Body.String(), &quot;&lt;!doctype html&gt;&quot;) {
+		t.Fatalf(&quot;full page status=%d&quot;, wHome.Code)
+	}
+
+	// Partial GET / serves fragment + &lt;hx-partial&gt; log.
+	reqPart := httptest.NewRequest(&quot;GET&quot;, &quot;/&quot;, nil)
+	reqPart.Header.Set(&quot;HX-Request&quot;, &quot;true&quot;)
+	reqPart.Header.Set(&quot;HX-Request-Type&quot;, &quot;partial&quot;)
+	wPart := httptest.NewRecorder()
+	r.ServeHTTP(wPart, reqPart)
+	if wPart.Code != http.StatusOK || strings.Contains(wPart.Body.String(), &quot;&lt;!doctype html&gt;&quot;) || !strings.Contains(wPart.Body.String(), `&lt;hx-partial hx-target=&quot;#log&quot;`) {
+		t.Fatalf(&quot;partial render status=%d body=%s&quot;, wPart.Code, wPart.Body.String())
+	}
+
+	// Multi-target response includes &lt;hx-partial&gt; and hx-swap-oob.
+	reqMulti := httptest.NewRequest(&quot;POST&quot;, &quot;/demo/multi&quot;, nil)
+	reqMulti.Header.Set(&quot;HX-Request&quot;, &quot;true&quot;)
+	wMulti := httptest.NewRecorder()
+	r.ServeHTTP(wMulti, reqMulti)
+	if wMulti.Code != http.StatusOK || !strings.Contains(wMulti.Body.String(), `hx-swap-oob=&quot;innerHTML&quot;`) || !strings.Contains(wMulti.Body.String(), `&lt;hx-partial hx-target=&quot;#partial-badge&quot;`) {
+		t.Fatalf(&quot;multi status=%d body=%s&quot;, wMulti.Code, wMulti.Body.String())
+	}
+
+	// Retarget + Reswap headers.
+	reqRetarget := httptest.NewRequest(&quot;POST&quot;, &quot;/demo/retarget&quot;, nil)
+	reqRetarget.Header.Set(&quot;HX-Request&quot;, &quot;true&quot;)
+	wRetarget := httptest.NewRecorder()
+	r.ServeHTTP(wRetarget, reqRetarget)
+	if wRetarget.Header().Get(&quot;HX-Retarget&quot;) != &quot;#override-box&quot; || wRetarget.Header().Get(&quot;HX-Reswap&quot;) != &quot;innerHTML&quot; {
+		t.Fatalf(&quot;retarget headers=%v&quot;, wRetarget.Header())
+	}
+
+	// RequireHTMX rejects direct browser request with 400.
+	wGuard := httptest.NewRecorder()
+	r.ServeHTTP(wGuard, httptest.NewRequest(&quot;GET&quot;, &quot;/demo/only-htmx&quot;, nil))
+	if wGuard.Code != http.StatusBadRequest {
+		t.Fatalf(&quot;expected 400, got %d&quot;, wGuard.Code)
+	}
+}
+</pre></div>
+  </section>
+</main>
+<footer>
+  <span>Nz Dev · htmx-api example</span>
+  <a href="/example/">All 77 examples</a>
+  <a href="https://github.com/SORNISITH/htmx-api">GitHub</a>
+</footer>
+<script src="/example/app.js" defer></script>
+</body>
+</html>

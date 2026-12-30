@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pdf-engine example — NZ GO MODULE</title>
+<meta name="description" content="Shows PDF files in the browser, page by page, with zoom and page links. Pages are turned into SVG on the server with Poppler and cached, so the PDF file itself is never sent.">
+<link rel="stylesheet" href="/example/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">NZ <b>GO</b> MODULE</a>
+  <a href="/example/">All examples</a>
+  <a href="/nz-modules/">Modules</a>
+  <a href="https://github.com/SORNISITH/pdf-engine/tree/main/example">Source</a>
+</header>
+<main>
+  <section class="head">
+    <div>
+      <h1>pdf-engine: PDF viewer for Go</h1>
+      <p>Shows PDF files in the browser, page by page, with zoom and page links. Pages are turned into SVG on the server with Poppler and cached, so the PDF file itself is never sent.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/nz-modules/modules/pdf-engine/">Module docs</a>
+      <a class="btn" href="https://github.com/SORNISITH/pdf-engine">GitHub repo</a>
+      <a class="btn primary" href="https://github.com/SORNISITH/pdf-engine/tree/main/example">example/ source</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>UI Preview <span class="note">(static preview — run locally for live Go endpoints)</span></span>
+      <div class="controls">
+        <label for="theme-select">theme-ui:</label>
+        <select id="theme-select"><option value="default">default</option><option value="gruvbox-dark">gruvbox-dark</option><option value="gruvbox-light">gruvbox-light</option><option value="nord">nord</option><option value="dracula">dracula</option><option value="tokyo-night">tokyo-night</option><option value="catppuccin-mocha">catppuccin-mocha</option><option value="catppuccin-latte">catppuccin-latte</option><option value="solarized-dark">solarized-dark</option><option value="solarized-light">solarized-light</option><option value="one-dark">one-dark</option><option value="kanagawa">kanagawa</option><option value="everforest">everforest</option><option value="rose-pine">rose-pine</option><option value="zenburn">zenburn</option><option value="modus-operandi">modus-operandi</option><option value="modus-vivendi">modus-vivendi</option></select>
+      </div>
+    </div>
+    <iframe id="preview" class="preview" title="pdf-engine preview" sandbox="allow-same-origin allow-forms" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;pdf-engine example&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222);display:flex;flex-direction:column;height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 1rem;background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+h1{font-size:1.1rem;margin:0}
+select{font:inherit;padding:.3rem .5rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+iframe{flex:1;border:0;width:100%;background:var(--nz-bg,#f2f2f2)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;h1&gt;pdf-engine &lt;a href=&quot;/pdf/view/demo&quot; style=&quot;color:var(--nz-primary,#1f5fa8)&quot;&gt;/pdf/view/demo&lt;/a&gt;&lt;/h1&gt;
+  &lt;label&gt;Theme &lt;select&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;&lt;option value=&quot;default&quot;&gt;default&lt;/option&gt;&lt;option value=&quot;gruvbox-dark&quot;&gt;gruvbox-dark&lt;/option&gt;&lt;option value=&quot;gruvbox-light&quot;&gt;gruvbox-light&lt;/option&gt;&lt;option value=&quot;nord&quot;&gt;nord&lt;/option&gt;&lt;option value=&quot;dracula&quot;&gt;dracula&lt;/option&gt;&lt;option value=&quot;tokyo-night&quot;&gt;tokyo-night&lt;/option&gt;&lt;option value=&quot;catppuccin-mocha&quot;&gt;catppuccin-mocha&lt;/option&gt;&lt;option value=&quot;catppuccin-latte&quot;&gt;catppuccin-latte&lt;/option&gt;&lt;option value=&quot;solarized-dark&quot;&gt;solarized-dark&lt;/option&gt;&lt;option value=&quot;solarized-light&quot;&gt;solarized-light&lt;/option&gt;&lt;option value=&quot;one-dark&quot;&gt;one-dark&lt;/option&gt;&lt;option value=&quot;kanagawa&quot;&gt;kanagawa&lt;/option&gt;&lt;option value=&quot;everforest&quot;&gt;everforest&lt;/option&gt;&lt;option value=&quot;rose-pine&quot;&gt;rose-pine&lt;/option&gt;&lt;option value=&quot;zenburn&quot;&gt;zenburn&lt;/option&gt;&lt;option value=&quot;modus-operandi&quot;&gt;modus-operandi&lt;/option&gt;&lt;option value=&quot;modus-vivendi&quot;&gt;modus-vivendi&lt;/option&gt;&gt;pdf-engine&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;/header&gt;
+&lt;iframe src=&quot;/pdf/view/demo&quot; title=&quot;PDF viewer demo&quot;&gt;&lt;/iframe&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>Run locally</span>
+      <button type="button" class="copy-btn" data-copy="run-cmd">Copy command</button>
+    </div>
+    <pre id="run-cmd">git clone https://github.com/SORNISITH/pdf-engine.git
+cd pdf-engine
+go run ./example
+# Open http://127.0.0.1:7274</pre>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="main">example/main.go</button>
+        <button type="button" class="tab" data-tab="second">example/index.html</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="copy-btn" data-copy="code-main">Copy main.go</button>
+        <button type="button" class="copy-btn" data-copy="code-second">Copy index.html</button>
+      </div>
+    </div>
+    <div class="code-wrap" data-pane="main"><pre id="code-main">// Demo of pdf-engine: go run ./example, then open http://127.0.0.1:7274
+package main
+
+import (
+	&quot;context&quot;
+	_ &quot;embed&quot;
+	&quot;fmt&quot;
+	&quot;html/template&quot;
+	&quot;log&quot;
+	&quot;net/http&quot;
+	&quot;os&quot;
+	&quot;path/filepath&quot;
+
+	pdfengine &quot;github.com/SORNISITH/pdf-engine&quot;
+	themeui &quot;github.com/SORNISITH/theme-ui&quot;
+	&quot;github.com/gin-gonic/gin&quot;
+)
+
+//go:embed index.html
+var pageText string
+
+var page = template.Must(template.New(&quot;page&quot;).Parse(pageText))
+
+// demoRenderer [Private]: draws a simple sample page instead of running Poppler.
+type demoRenderer struct{}
+
+// Info [Private]: two sample pages.
+func (demoRenderer) Info(context.Context, string) ([]pdfengine.PageSize, error) {
+	return []pdfengine.PageSize{{W: 600, H: 800}, {W: 600, H: 800}}, nil
+}
+
+// Page [Private]: writes one sample SVG page.
+func (demoRenderer) Page(_ context.Context, _ string, n int, out string) error {
+	svg := fmt.Sprintf(`&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;600&quot; height=&quot;800&quot; viewBox=&quot;0 0 600 800&quot;&gt;
+&lt;rect width=&quot;600&quot; height=&quot;800&quot; fill=&quot;#ffffff&quot;/&gt;
+&lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;600&quot; height=&quot;90&quot; fill=&quot;#1f5fa8&quot;/&gt;
+&lt;text x=&quot;40&quot; y=&quot;58&quot; font-family=&quot;sans-serif&quot; font-size=&quot;30&quot; fill=&quot;#ffffff&quot;&gt;Demo PDF page %d&lt;/text&gt;
+&lt;rect x=&quot;40&quot; y=&quot;130&quot; width=&quot;520&quot; height=&quot;12&quot; rx=&quot;6&quot; fill=&quot;#d9e3f0&quot;/&gt;
+&lt;rect x=&quot;40&quot; y=&quot;170&quot; width=&quot;480&quot; height=&quot;12&quot; rx=&quot;6&quot; fill=&quot;#d9e3f0&quot;/&gt;
+&lt;rect x=&quot;40&quot; y=&quot;210&quot; width=&quot;500&quot; height=&quot;12&quot; rx=&quot;6&quot; fill=&quot;#d9e3f0&quot;/&gt;
+&lt;rect x=&quot;40&quot; y=&quot;280&quot; width=&quot;240&quot; height=&quot;160&quot; rx=&quot;10&quot; fill=&quot;#1f5fa8&quot; opacity=&quot;0.15&quot;/&gt;
+&lt;text x=&quot;60&quot; y=&quot;380&quot; font-family=&quot;sans-serif&quot; font-size=&quot;22&quot; fill=&quot;#1f5fa8&quot;&gt;Sample content&lt;/text&gt;
+&lt;text x=&quot;40&quot; y=&quot;760&quot; font-family=&quot;sans-serif&quot; font-size=&quot;16&quot; fill=&quot;#636363&quot;&gt;Rendered in memory by the pdf-engine example&lt;/text&gt;
+&lt;/svg&gt;`, n)
+	return os.WriteFile(out, []byte(svg), 0o600)
+}
+
+// check [Private]: stops the demo on a setup error.
+func check(err error) {
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func main() {
+	dir, err := os.MkdirTemp(&quot;&quot;, &quot;pdf-engine-example-&quot;)
+	check(err)
+	defer os.RemoveAll(dir)
+	pdfPath := filepath.Join(dir, &quot;demo.pdf&quot;)
+	check(os.WriteFile(pdfPath, []byte(&quot;%PDF-1.4\n% sample file for the pdf-engine example\n&quot;), 0o600))
+	r := gin.Default()
+	check(themeui.New(themeui.Config{Router: r, Pick: func(c *gin.Context) themeui.Theme {
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		return theme
+	}}).Init())
+	engine := pdfengine.New(pdfengine.Config{
+		Router:   r,
+		Prefix:   &quot;/pdf&quot;,
+		Source:   pdfengine.Files{&quot;demo&quot;: pdfPath},
+		Renderer: demoRenderer{},
+		CacheDir: filepath.Join(dir, &quot;cache&quot;),
+	})
+	check(engine.Init())
+	r.GET(&quot;/&quot;, func(c *gin.Context) {
+		if name, set := c.GetQuery(&quot;theme&quot;); set {
+			if theme, ok := themeui.Find(name); ok {
+				c.SetCookie(&quot;theme&quot;, theme.Name, 0, &quot;/&quot;, &quot;&quot;, false, true)
+			} else {
+				c.SetCookie(&quot;theme&quot;, &quot;&quot;, -1, &quot;/&quot;, &quot;&quot;, false, true)
+			}
+			c.Redirect(http.StatusSeeOther, &quot;/&quot;)
+			return
+		}
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		c.Header(&quot;Content-Type&quot;, &quot;text/html; charset=utf-8&quot;)
+		if err := page.Execute(c.Writer, gin.H{&quot;Themes&quot;: themeui.Themes, &quot;Theme&quot;: theme}); err != nil {
+			log.Print(err)
+		}
+	})
+	check(r.Run(&quot;127.0.0.1:7274&quot;))
+}
+</pre></div>
+    <div class="code-wrap hidden" data-pane="second"><pre id="code-second">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;pdf-engine example&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222);display:flex;flex-direction:column;height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 1rem;background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+h1{font-size:1.1rem;margin:0}
+select{font:inherit;padding:.3rem .5rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+iframe{flex:1;border:0;width:100%;background:var(--nz-bg,#f2f2f2)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;h1&gt;pdf-engine &lt;a href=&quot;/pdf/view/demo&quot; style=&quot;color:var(--nz-primary,#1f5fa8)&quot;&gt;/pdf/view/demo&lt;/a&gt;&lt;/h1&gt;
+  &lt;label&gt;Theme &lt;select onchange=&quot;location=&#x27;/?theme=&#x27;+this.value&quot;&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;{{range .Themes}}&lt;option value=&quot;{{.Name}}&quot; {{if eq .Name $.Theme.Name}}selected{{end}}&gt;{{.Name}}&lt;/option&gt;{{end}}&lt;/select&gt;&lt;/label&gt;
+&lt;/header&gt;
+&lt;iframe src=&quot;/pdf/view/demo&quot; title=&quot;PDF viewer demo&quot;&gt;&lt;/iframe&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+  </section>
+</main>
+<footer>
+  <span>Nz Dev · pdf-engine example</span>
+  <a href="/example/">All 77 examples</a>
+  <a href="https://github.com/SORNISITH/pdf-engine">GitHub</a>
+</footer>
+<script src="/example/app.js" defer></script>
+</body>
+</html>

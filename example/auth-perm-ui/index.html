@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>auth-perm-ui example — NZ GO MODULE</title>
+<meta name="description" content="A ready page to manage users, roles and permissions. It talks to the API of `auth-perm`, or to any module with the same routes. Use it alone in a Gin app or give it to `auth-perm`.">
+<link rel="stylesheet" href="/example/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">NZ <b>GO</b> MODULE</a>
+  <a href="/example/">All examples</a>
+  <a href="/nz-modules/">Modules</a>
+  <a href="https://github.com/SORNISITH/auth-perm-ui/tree/main/example">Source</a>
+</header>
+<main>
+  <section class="head">
+    <div>
+      <h1>auth-perm-ui: Users and roles page for Go</h1>
+      <p>A ready page to manage users, roles and permissions. It talks to the API of `auth-perm`, or to any module with the same routes. Use it alone in a Gin app or give it to `auth-perm`.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/nz-modules/modules/auth-perm-ui/">Module docs</a>
+      <a class="btn" href="https://github.com/SORNISITH/auth-perm-ui">GitHub repo</a>
+      <a class="btn primary" href="https://github.com/SORNISITH/auth-perm-ui/tree/main/example">example/ source</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>UI Preview <span class="note">(static preview — run locally for live Go endpoints)</span></span>
+      <div class="controls">
+        <label for="theme-select">theme-ui:</label>
+        <select id="theme-select"><option value="default">default</option><option value="gruvbox-dark">gruvbox-dark</option><option value="gruvbox-light">gruvbox-light</option><option value="nord">nord</option><option value="dracula">dracula</option><option value="tokyo-night">tokyo-night</option><option value="catppuccin-mocha">catppuccin-mocha</option><option value="catppuccin-latte">catppuccin-latte</option><option value="solarized-dark">solarized-dark</option><option value="solarized-light">solarized-light</option><option value="one-dark">one-dark</option><option value="kanagawa">kanagawa</option><option value="everforest">everforest</option><option value="rose-pine">rose-pine</option><option value="zenburn">zenburn</option><option value="modus-operandi">modus-operandi</option><option value="modus-vivendi">modus-vivendi</option></select>
+      </div>
+    </div>
+    <iframe id="preview" class="preview" title="auth-perm-ui preview" sandbox="allow-same-origin allow-forms" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;auth-perm-ui example&lt;/title&gt;
+&lt;style&gt;
+html,body{height:100%;margin:0;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+body{display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+.bar h1{font-size:1rem;margin:0}
+select{font:inherit;padding:.3rem .5rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+iframe{flex:1;width:100%;border:0;background:var(--nz-bg,#f2f2f2)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;h1&gt;auth-perm-ui (simulated permissions API)&lt;/h1&gt;
+  &lt;label&gt;Theme &lt;select&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;&lt;option value=&quot;default&quot;&gt;default&lt;/option&gt;&lt;option value=&quot;gruvbox-dark&quot;&gt;gruvbox-dark&lt;/option&gt;&lt;option value=&quot;gruvbox-light&quot;&gt;gruvbox-light&lt;/option&gt;&lt;option value=&quot;nord&quot;&gt;nord&lt;/option&gt;&lt;option value=&quot;dracula&quot;&gt;dracula&lt;/option&gt;&lt;option value=&quot;tokyo-night&quot;&gt;tokyo-night&lt;/option&gt;&lt;option value=&quot;catppuccin-mocha&quot;&gt;catppuccin-mocha&lt;/option&gt;&lt;option value=&quot;catppuccin-latte&quot;&gt;catppuccin-latte&lt;/option&gt;&lt;option value=&quot;solarized-dark&quot;&gt;solarized-dark&lt;/option&gt;&lt;option value=&quot;solarized-light&quot;&gt;solarized-light&lt;/option&gt;&lt;option value=&quot;one-dark&quot;&gt;one-dark&lt;/option&gt;&lt;option value=&quot;kanagawa&quot;&gt;kanagawa&lt;/option&gt;&lt;option value=&quot;everforest&quot;&gt;everforest&lt;/option&gt;&lt;option value=&quot;rose-pine&quot;&gt;rose-pine&lt;/option&gt;&lt;option value=&quot;zenburn&quot;&gt;zenburn&lt;/option&gt;&lt;option value=&quot;modus-operandi&quot;&gt;modus-operandi&lt;/option&gt;&lt;option value=&quot;modus-vivendi&quot;&gt;modus-vivendi&lt;/option&gt;&gt;auth-perm-ui&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;iframe src=&quot;/admin/roles&quot; title=&quot;auth-perm-ui page&quot;&gt;&lt;/iframe&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>Run locally</span>
+      <button type="button" class="copy-btn" data-copy="run-cmd">Copy command</button>
+    </div>
+    <pre id="run-cmd">git clone https://github.com/SORNISITH/auth-perm-ui.git
+cd auth-perm-ui
+go run ./example
+# Open http://127.0.0.1:8088</pre>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="main">example/main.go</button>
+        <button type="button" class="tab" data-tab="second">example/index.html</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="copy-btn" data-copy="code-main">Copy main.go</button>
+        <button type="button" class="copy-btn" data-copy="code-second">Copy index.html</button>
+      </div>
+    </div>
+    <div class="code-wrap" data-pane="main"><pre id="code-main">// Demo of auth-perm-ui: go run ./example, then open http://127.0.0.1:8088
+package main
+
+import (
+	_ &quot;embed&quot;
+	&quot;html/template&quot;
+	&quot;log&quot;
+	&quot;net/http&quot;
+	&quot;sync&quot;
+
+	authpermui &quot;github.com/SORNISITH/auth-perm-ui&quot;
+	themeui &quot;github.com/SORNISITH/theme-ui&quot;
+	&quot;github.com/gin-gonic/gin&quot;
+)
+
+//go:embed index.html
+var pageText string
+
+var page = template.Must(template.New(&quot;page&quot;).Parse(pageText))
+
+// check [Private]: stops the demo on a setup error.
+func check(err error) {
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func main() {
+	var mu sync.Mutex
+	roles := []gin.H{
+		{&quot;name&quot;: &quot;root&quot;, &quot;description&quot;: &quot;Full access&quot;, &quot;permissions&quot;: []gin.H{{&quot;object&quot;: &quot;*&quot;, &quot;action&quot;: &quot;*&quot;}}},
+		{&quot;name&quot;: &quot;admin&quot;, &quot;description&quot;: &quot;Manage users&quot;, &quot;permissions&quot;: []gin.H{{&quot;object&quot;: &quot;perm&quot;, &quot;action&quot;: &quot;manage&quot;}}},
+		{&quot;name&quot;: &quot;editor&quot;, &quot;description&quot;: &quot;Edit content&quot;, &quot;permissions&quot;: []gin.H{{&quot;object&quot;: &quot;posts&quot;, &quot;action&quot;: &quot;write&quot;}}},
+	}
+	users := []gin.H{
+		{&quot;id&quot;: &quot;u1&quot;, &quot;email&quot;: &quot;root@example.com&quot;, &quot;username&quot;: &quot;root&quot;, &quot;roles&quot;: []string{&quot;root&quot;}},
+		{&quot;id&quot;: &quot;u2&quot;, &quot;email&quot;: &quot;dara@example.com&quot;, &quot;username&quot;: &quot;dara&quot;, &quot;roles&quot;: []string{&quot;editor&quot;}},
+	}
+
+	r := gin.New()
+	check(themeui.New(themeui.Config{Router: r, Pick: func(c *gin.Context) themeui.Theme {
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		return theme
+	}}).Init())
+	r.GET(&quot;/&quot;, func(c *gin.Context) {
+		if name, set := c.GetQuery(&quot;theme&quot;); set {
+			if theme, ok := themeui.Find(name); ok {
+				c.SetCookie(&quot;theme&quot;, theme.Name, 0, &quot;/&quot;, &quot;&quot;, false, true)
+			} else {
+				c.SetCookie(&quot;theme&quot;, &quot;&quot;, -1, &quot;/&quot;, &quot;&quot;, false, true)
+			}
+			c.Redirect(http.StatusSeeOther, &quot;/&quot;)
+			return
+		}
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		c.Header(&quot;Content-Type&quot;, &quot;text/html; charset=utf-8&quot;)
+		if err := page.Execute(c.Writer, gin.H{&quot;Themes&quot;: themeui.Themes, &quot;Theme&quot;: theme}); err != nil {
+			log.Print(err)
+		}
+	})
+
+	api := r.Group(&quot;/api/perm&quot;)
+	api.GET(&quot;/me&quot;, func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{
+			&quot;user&quot;: gin.H{&quot;id&quot;: &quot;u1&quot;, &quot;email&quot;: &quot;root@example.com&quot;},
+			&quot;root&quot;: true, &quot;manage&quot;: true,
+			&quot;builtin&quot;: []string{&quot;root&quot;, &quot;admin&quot;}, &quot;protected&quot;: []string{&quot;root&quot;},
+		})
+	})
+	api.GET(&quot;/roles&quot;, func(c *gin.Context) {
+		mu.Lock()
+		defer mu.Unlock()
+		c.JSON(http.StatusOK, gin.H{&quot;roles&quot;: roles})
+	})
+	api.GET(&quot;/users&quot;, func(c *gin.Context) {
+		mu.Lock()
+		defer mu.Unlock()
+		c.JSON(http.StatusOK, gin.H{&quot;users&quot;: users})
+	})
+	api.POST(&quot;/roles&quot;, func(c *gin.Context) {
+		var in gin.H
+		if err := c.ShouldBindJSON(&amp;in); err != nil {
+			c.Status(http.StatusBadRequest)
+			return
+		}
+		mu.Lock()
+		roles = append(roles, in)
+		mu.Unlock()
+		c.JSON(http.StatusCreated, in)
+	})
+	api.POST(&quot;/users/:id/roles&quot;, func(c *gin.Context) {
+		var in struct {
+			Role string `json:&quot;role&quot;`
+		}
+		if err := c.ShouldBindJSON(&amp;in); err != nil {
+			c.Status(http.StatusBadRequest)
+			return
+		}
+		mu.Lock()
+		for i := range users {
+			if users[i][&quot;id&quot;] == c.Param(&quot;id&quot;) {
+				rs := users[i][&quot;roles&quot;].([]string)
+				users[i][&quot;roles&quot;] = append(rs, in.Role)
+			}
+		}
+		mu.Unlock()
+		c.JSON(http.StatusOK, gin.H{&quot;ok&quot;: true})
+	})
+
+	check(authpermui.New(authpermui.Config{Router: r, Prefix: &quot;/admin/roles&quot;, API: &quot;/api/perm&quot;}).Init())
+	check(r.Run(&quot;127.0.0.1:8088&quot;))
+}
+</pre></div>
+    <div class="code-wrap hidden" data-pane="second"><pre id="code-second">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;auth-perm-ui example&lt;/title&gt;
+&lt;style&gt;
+html,body{height:100%;margin:0;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+body{display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+.bar h1{font-size:1rem;margin:0}
+select{font:inherit;padding:.3rem .5rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+iframe{flex:1;width:100%;border:0;background:var(--nz-bg,#f2f2f2)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;h1&gt;auth-perm-ui (simulated permissions API)&lt;/h1&gt;
+  &lt;label&gt;Theme &lt;select onchange=&quot;location=&#x27;/?theme=&#x27;+this.value&quot;&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;{{range .Themes}}&lt;option value=&quot;{{.Name}}&quot; {{if eq .Name $.Theme.Name}}selected{{end}}&gt;{{.Name}}&lt;/option&gt;{{end}}&lt;/select&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;iframe src=&quot;/admin/roles&quot; title=&quot;auth-perm-ui page&quot;&gt;&lt;/iframe&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+  </section>
+</main>
+<footer>
+  <span>Nz Dev · auth-perm-ui example</span>
+  <a href="/example/">All 77 examples</a>
+  <a href="https://github.com/SORNISITH/auth-perm-ui">GitHub</a>
+</footer>
+<script src="/example/app.js" defer></script>
+</body>
+</html>

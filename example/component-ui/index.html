@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>component-ui example — NZ GO MODULE</title>
+<meta name="description" content="Button, field, select, card, product card, badge, message, table, panel, code, fold, steps, menu and honeycomb for `html/template`. Every `*-ui` module can use them, so all pages look the same. No routes, no JavaScript, no other libraries.">
+<link rel="stylesheet" href="/example/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">NZ <b>GO</b> MODULE</a>
+  <a href="/example/">All examples</a>
+  <a href="/nz-modules/">Modules</a>
+  <a href="https://github.com/SORNISITH/component-ui/tree/main/example">Source</a>
+</header>
+<main>
+  <section class="head">
+    <div>
+      <h1>component-ui: Small UI parts for Go pages</h1>
+      <p>Button, field, select, card, product card, badge, message, table, panel, code, fold, steps, menu and honeycomb for `html/template`. Every `*-ui` module can use them, so all pages look the same. No routes, no JavaScript, no other libraries.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/nz-modules/modules/component-ui/">Module docs</a>
+      <a class="btn" href="https://github.com/SORNISITH/component-ui">GitHub repo</a>
+      <a class="btn primary" href="https://github.com/SORNISITH/component-ui/tree/main/example">example/ source</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>UI Preview <span class="note">(static preview — run locally for live Go endpoints)</span></span>
+      <div class="controls">
+        <label for="theme-select">theme-ui:</label>
+        <select id="theme-select"><option value="default">default</option><option value="gruvbox-dark">gruvbox-dark</option><option value="gruvbox-light">gruvbox-light</option><option value="nord">nord</option><option value="dracula">dracula</option><option value="tokyo-night">tokyo-night</option><option value="catppuccin-mocha">catppuccin-mocha</option><option value="catppuccin-latte">catppuccin-latte</option><option value="solarized-dark">solarized-dark</option><option value="solarized-light">solarized-light</option><option value="one-dark">one-dark</option><option value="kanagawa">kanagawa</option><option value="everforest">everforest</option><option value="rose-pine">rose-pine</option><option value="zenburn">zenburn</option><option value="modus-operandi">modus-operandi</option><option value="modus-vivendi">modus-vivendi</option></select>
+      </div>
+    </div>
+    <iframe id="preview" class="preview" title="component-ui preview" sandbox="allow-same-origin allow-forms" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;component-ui example&lt;/title&gt;
+&lt;style&gt;
+:where(.nz-button,.nz-field,.nz-card,.nz-product,.nz-badge,.nz-message,.nz-table,.nz-panel,.nz-code,.nz-fold,.nz-steps,.nz-menu,.nz-hive){--c-panel:var(--panel,var(--nz-panel,#fff));--c-head:var(--head,var(--nz-head,#e9e9e9));--c-line:var(--line,var(--nz-line,#c8c8c8));--c-text:var(--text,var(--nz-text,#222));--c-muted:var(--muted,var(--nz-muted,#636363));--c-primary:var(--primary,var(--nz-primary,#1f5fa8));--c-on:var(--on,var(--nz-on-primary,#fff));--c-look:var(--c-primary);box-sizing:border-box}
+:is(.nz-button,.nz-field,.nz-card,.nz-product,.nz-badge,.nz-message,.nz-table).good{--c-look:var(--good,var(--nz-good,#1a7f37))}:is(.nz-button,.nz-field,.nz-card,.nz-product,.nz-badge,.nz-message,.nz-table).bad{--c-look:var(--bad,var(--nz-bad,#c0392b))}:is(.nz-button,.nz-field,.nz-card,.nz-product,.nz-badge,.nz-message,.nz-table).warn{--c-look:var(--warn,var(--nz-warn,#8a5a00))}
+.nz-button{display:inline-block;width:fit-content;padding:9px 18px;font:inherit;font-weight:600;line-height:1.4;text-align:center;text-decoration:none;cursor:pointer;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0);box-shadow:var(--nz-shadow,none)}
+.nz-button:hover{border-color:var(--c-look)}.nz-button.bad{color:var(--c-look);border-color:var(--c-look)}
+.nz-button.primary{color:var(--c-on);background:var(--c-primary);border-color:var(--c-primary)}.nz-button.primary:hover{filter:brightness(1.08)}.nz-button:disabled{opacity:.55;cursor:default}
+.nz-field{display:grid;align-content:start;gap:5px;font-size:14px;font-weight:600;color:var(--c-text)}
+.nz-field input,.nz-field select,.nz-field textarea{box-sizing:border-box;width:100%;padding:9px 12px;font:inherit;font-size:16px;font-weight:400;color:var(--c-text);background:var(--c-panel);border:1px solid color-mix(in srgb,var(--c-text) 45%,var(--c-panel));border-radius:var(--nz-round,0)}
+.nz-button:focus-visible,.nz-field :focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.nz-card{display:grid;gap:8px;padding:16px;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0);box-shadow:var(--nz-shadow,none)}
+.nz-card h3,.nz-card p{margin:0;overflow-wrap:break-word}.nz-card h3{font-size:18px;line-height:1.25}.nz-card p{color:var(--c-muted)}
+.nz-product{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0);box-shadow:var(--nz-shadow,none)}
+.nz-product .picture{position:relative;aspect-ratio:1;margin-bottom:4px;overflow:hidden;background:var(--c-head)}.nz-product img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.nz-product .hover{opacity:0;transition:opacity .2s}
+.nz-product h3,.nz-product p{margin:0;overflow-wrap:break-word}.nz-product h3{font-size:16px;line-height:1.3}.nz-product h3 a{color:inherit;text-decoration:none}.nz-product h3 a::after{content:&quot;&quot;;position:absolute;inset:0;z-index:1}.nz-product h3 a:focus-visible{outline:0}.nz-product h3 a:focus-visible::after{outline:2px solid var(--c-primary);outline-offset:2px}
+.nz-product .nz-button{position:relative;z-index:2;width:100%;margin-top:auto}
+@media(hover:hover){.nz-product:hover .hover{opacity:1}.nz-product:hover h3 a{text-decoration:underline}}@media(prefers-reduced-motion:reduce){.nz-product .hover{transition:none}}
+.nz-badge{display:inline-block;width:fit-content;padding:3px 11px;font-size:13px;font-weight:600;color:var(--c-look);background:color-mix(in srgb,var(--c-look) 13%,var(--c-panel));border-radius:var(--nz-round,0)}
+.nz-message{margin:0;padding:10px 14px;color:var(--c-text);background:color-mix(in srgb,var(--c-look) 9%,var(--c-panel));border:0 solid var(--c-look);border-inline-start-width:4px;border-radius:var(--nz-round,0)}
+.nz-scroll{overflow-x:auto}.nz-table{width:100%;border-collapse:collapse;font-size:15px;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line))}
+.nz-table th,.nz-table td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--c-line)}.nz-table th{font-weight:600;color:var(--c-muted);background:var(--c-head)}
+.nz-panel{min-width:0;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0);box-shadow:var(--nz-shadow,none)}.nz-panel&gt;h2{margin:0;padding:8px 14px;font-size:16px;line-height:1.4;background:var(--c-head);border-bottom:1px solid var(--c-line)}.nz-panel&gt;div{padding:14px;overflow-x:auto}
+.nz-code{margin:0;padding:12px 14px;overflow-x:auto;font:14px/1.6 var(--nz-mono,Iosevka,ui-monospace,Menlo,Consolas,monospace);tab-size:4;color:var(--c-text);background:color-mix(in srgb,var(--c-text) 4%,var(--c-panel));border:1px solid var(--c-line);border-inline-start:4px solid var(--c-primary);border-radius:var(--nz-round,0)}
+.nz-fold{color:var(--c-text);border-bottom:1px solid var(--c-line)}.nz-fold&gt;summary{padding:12px 0;font-weight:600;cursor:pointer}.nz-fold&gt;summary:hover{color:var(--c-primary)}.nz-fold&gt;div{padding-bottom:14px}
+.nz-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:16px;margin:0;padding:0;list-style:none;color:var(--c-text)}.nz-steps li{padding:12px 14px;background:var(--c-panel);border:1px solid var(--c-line);border-top:5px solid var(--c-primary);border-radius:var(--nz-round,0)}.nz-steps b{display:block}.nz-steps span{color:var(--c-muted)}
+.nz-menu{color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0)}.nz-menu a{display:block;padding:9px 14px;color:inherit;text-decoration:none;overflow-wrap:anywhere;border-inline-start:3px solid transparent}.nz-menu a:hover{background:color-mix(in srgb,var(--c-primary) 8%,var(--c-panel))}.nz-menu a[aria-current]{font-weight:600;color:var(--c-primary);border-color:var(--c-primary);background:color-mix(in srgb,var(--c-primary) 8%,var(--c-panel))}
+.nz-code:focus-visible,.nz-fold&gt;summary:focus-visible,.nz-menu a:focus-visible{outline:2px solid var(--c-primary);outline-offset:-2px}
+.nz-hive{display:block;width:100%;max-width:36rem;margin:auto}.nz-hive path{fill:color-mix(in srgb,var(--c-cell) 14%,var(--c-panel));stroke:color-mix(in srgb,var(--c-cell) 65%,var(--c-panel));stroke-width:2}.nz-hive text{font-size:16px;font-weight:600;text-anchor:middle;dominant-baseline:central;fill:var(--c-text)}
+.nz-hive .row0{--c-cell:#1f9484}.nz-hive .row1{--c-cell:#3d7bc8}.nz-hive .row2{--c-cell:#64748a}.nz-hive .row3{--c-cell:#c79a1e}.nz-hive .yours path{fill:#f47230;stroke:#f47230}.nz-hive .yours text{fill:#14202c}
+
+body{margin:0;padding:1rem;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+main{max-width:56rem;margin:auto;display:grid;gap:1rem}
+.bar{display:flex;justify-content:flex-end}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+select{font:inherit;padding:.3rem .6rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;label&gt;Theme &lt;select&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;&lt;option value=&quot;default&quot; &gt;default&lt;/option&gt;&lt;option value=&quot;gruvbox-dark&quot; &gt;gruvbox-dark&lt;/option&gt;&lt;option value=&quot;gruvbox-light&quot; &gt;gruvbox-light&lt;/option&gt;&lt;option value=&quot;nord&quot; &gt;nord&lt;/option&gt;&lt;option value=&quot;dracula&quot; &gt;dracula&lt;/option&gt;&lt;option value=&quot;tokyo-night&quot; &gt;tokyo-night&lt;/option&gt;&lt;option value=&quot;catppuccin-mocha&quot; &gt;catppuccin-mocha&lt;/option&gt;&lt;option value=&quot;catppuccin-latte&quot; &gt;catppuccin-latte&lt;/option&gt;&lt;option value=&quot;solarized-dark&quot; &gt;solarized-dark&lt;/option&gt;&lt;option value=&quot;solarized-light&quot; &gt;solarized-light&lt;/option&gt;&lt;option value=&quot;one-dark&quot; &gt;one-dark&lt;/option&gt;&lt;option value=&quot;kanagawa&quot; &gt;kanagawa&lt;/option&gt;&lt;option value=&quot;everforest&quot; &gt;everforest&lt;/option&gt;&lt;option value=&quot;rose-pine&quot; &gt;rose-pine&lt;/option&gt;&lt;option value=&quot;zenburn&quot; &gt;zenburn&lt;/option&gt;&lt;option value=&quot;modus-operandi&quot; &gt;modus-operandi&lt;/option&gt;&lt;option value=&quot;modus-vivendi&quot; &gt;modus-vivendi&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;h1&gt;component-ui&lt;/h1&gt;
+&lt;p&gt;HTML template helpers styled by &lt;code&gt;theme-ui&lt;/code&gt; variables.&lt;/p&gt;
+
+&lt;div class=&quot;row&quot;&gt;
+  &lt;button class=&quot;nz-button &quot;&gt;Default&lt;/button&gt;
+  &lt;button class=&quot;nz-button primary&quot;&gt;Save&lt;/button&gt;
+  &lt;button class=&quot;nz-button bad&quot;&gt;Delete&lt;/button&gt;
+  &lt;a class=&quot;nz-button primary&quot; href=&quot;#top&quot;&gt;Link button&lt;/a&gt;
+  &lt;span class=&quot;nz-badge &quot;&gt;New&lt;/span&gt;
+  &lt;span class=&quot;nz-badge good&quot;&gt;Paid&lt;/span&gt;
+  &lt;span class=&quot;nz-badge warn&quot;&gt;Pending&lt;/span&gt;
+  &lt;span class=&quot;nz-badge bad&quot;&gt;Failed&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;p class=&quot;nz-message good&quot; role=&quot;status&quot;&gt;Settings saved.&lt;/p&gt;
+&lt;p class=&quot;nz-message warn&quot; role=&quot;status&quot;&gt;Check your input.&lt;/p&gt;
+
+&lt;ol class=&quot;nz-steps&quot;&gt;&lt;li&gt;&lt;b&gt;Cart&lt;/b&gt;&lt;span&gt;Choose items&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pay&lt;/b&gt;&lt;span&gt;Confirm total&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Done&lt;/b&gt;&lt;span&gt;Receipt sent&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;
+
+&lt;div class=&quot;grid&quot;&gt;
+  &lt;label class=&quot;nz-field&quot;&gt;&lt;span&gt;Email&lt;/span&gt;&lt;input name=&quot;email&quot; type=&quot;email&quot;&gt;&lt;/label&gt;
+  &lt;label class=&quot;nz-field&quot;&gt;&lt;span&gt;Role&lt;/span&gt;&lt;select name=&quot;role&quot;&gt;&lt;option&gt;User&lt;/option&gt;&lt;option&gt;Admin&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;grid&quot;&gt;
+  &lt;div class=&quot;nz-card&quot;&gt;&lt;h3&gt;Summary&lt;/h3&gt;&lt;p&gt;Reusable HTML components for Go templates.&lt;/p&gt;&lt;/div&gt;
+  &lt;article class=&quot;nz-product&quot;&gt;&lt;div class=&quot;picture&quot;&gt;&lt;/div&gt;&lt;h3&gt;&lt;a href=&quot;#tea&quot;&gt;Green Tea&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;$4.50&lt;/p&gt;&lt;button class=&quot;nz-button&quot; type=&quot;button&quot; data-action=&quot;add&quot; data-value=&quot;tea-1&quot; aria-label=&quot;Add to cart: Green Tea&quot;&gt;Add to cart&lt;/button&gt;&lt;/article&gt;
+  &lt;nav class=&quot;nz-menu&quot; aria-label=&quot;Navigation&quot;&gt;&lt;a href=&quot;/&quot;&gt;Overview&lt;/a&gt;&lt;a href=&quot;/orders&quot; aria-current=&quot;page&quot;&gt;Orders&lt;/a&gt;&lt;a href=&quot;/settings&quot;&gt;Settings&lt;/a&gt;&lt;/nav&gt;
+&lt;/div&gt;
+
+&lt;section class=&quot;nz-panel&quot;&gt;&lt;h2&gt;Orders&lt;/h2&gt;&lt;div&gt;&lt;div class=&quot;nz-scroll&quot;&gt;&lt;table class=&quot;nz-table&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Order&lt;/th&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Total&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;#101&lt;/td&gt;&lt;td&gt;Green Tea&lt;/td&gt;&lt;td&gt;$4.50&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;#102&lt;/td&gt;&lt;td&gt;Coffee&lt;/td&gt;&lt;td&gt;$3.00&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;details class=&quot;nz-fold&quot;&gt;&lt;summary&gt;Code example&lt;/summary&gt;&lt;div&gt;&lt;pre class=&quot;nz-code&quot; tabindex=&quot;0&quot;&gt;tmpl.Funcs(componentui.Funcs())&lt;/pre&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;svg class=&quot;nz-hive&quot; viewBox=&quot;0 0 336 322&quot; role=&quot;img&quot; aria-label=&quot;Architecture&quot;&gt;&lt;g class=&quot;row0&quot; transform=&quot;translate(112 64)&quot;&gt;&lt;path d=&quot;M0-60 52-30V30L0 60-52 30V-30Z&quot;/&gt;&lt;text y=&quot;0&quot;&gt;Login&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;row0&quot; transform=&quot;translate(224 64)&quot;&gt;&lt;path d=&quot;M0-60 52-30V30L0 60-52 30V-30Z&quot;/&gt;&lt;text y=&quot;0&quot;&gt;Shop&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;row1&quot; transform=&quot;translate(56 161)&quot;&gt;&lt;path d=&quot;M0-60 52-30V30L0 60-52 30V-30Z&quot;/&gt;&lt;text y=&quot;0&quot;&gt;Files&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;yours&quot; transform=&quot;translate(168 161)&quot;&gt;&lt;path d=&quot;M0-60 52-30V30L0 60-52 30V-30Z&quot;/&gt;&lt;text y=&quot;-10&quot;&gt;Component&lt;/text&gt;&lt;text y=&quot;10&quot;&gt;UI&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;row1&quot; transform=&quot;translate(280 161)&quot;&gt;&lt;path d=&quot;M0-60 52-30V30L0 60-52 30V-30Z&quot;/&gt;&lt;text y=&quot;0&quot;&gt;Pay&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;row2&quot; transform=&quot;translate(112 258)&quot;&gt;&lt;path d=&quot;M0-60 52-30V30L0 60-52 30V-30Z&quot;/&gt;&lt;text y=&quot;0&quot;&gt;Notify&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;row2&quot; transform=&quot;translate(224 258)&quot;&gt;&lt;path d=&quot;M0-60 52-30V30L0 60-52 30V-30Z&quot;/&gt;&lt;text y=&quot;0&quot;&gt;Jobs&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span>Run locally</span>
+      <button type="button" class="copy-btn" data-copy="run-cmd">Copy command</button>
+    </div>
+    <pre id="run-cmd">git clone https://github.com/SORNISITH/component-ui.git
+cd component-ui
+go run ./example
+# Open http://127.0.0.1:8172</pre>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="main">example/main.go</button>
+        <button type="button" class="tab" data-tab="second">example/index.html</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="copy-btn" data-copy="code-main">Copy main.go</button>
+        <button type="button" class="copy-btn" data-copy="code-second">Copy index.html</button>
+      </div>
+    </div>
+    <div class="code-wrap" data-pane="main"><pre id="code-main">// Demo of component-ui: go run ./example, then open http://127.0.0.1:8172
+package main
+
+import (
+	&quot;bytes&quot;
+	_ &quot;embed&quot;
+	&quot;html/template&quot;
+	&quot;log&quot;
+	&quot;net/http&quot;
+
+	componentui &quot;github.com/SORNISITH/component-ui&quot;
+	themeui &quot;github.com/SORNISITH/theme-ui&quot;
+	&quot;github.com/gin-gonic/gin&quot;
+)
+
+//go:embed index.html
+var pageText string
+
+var page = template.Must(template.New(&quot;page&quot;).Funcs(componentui.Funcs()).Parse(pageText))
+
+// check [Private]: stops the demo on a setup error.
+func check(err error) {
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func main() {
+	r := gin.New()
+	check(themeui.New(themeui.Config{Router: r, Pick: func(c *gin.Context) themeui.Theme {
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		return theme
+	}}).Init())
+	r.GET(&quot;/&quot;, func(c *gin.Context) {
+		if name, set := c.GetQuery(&quot;theme&quot;); set {
+			if theme, ok := themeui.Find(name); ok {
+				c.SetCookie(&quot;theme&quot;, theme.Name, 0, &quot;/&quot;, &quot;&quot;, false, true)
+			} else {
+				c.SetCookie(&quot;theme&quot;, &quot;&quot;, -1, &quot;/&quot;, &quot;&quot;, false, true)
+			}
+			c.Redirect(http.StatusSeeOther, &quot;/&quot;)
+			return
+		}
+		name, _ := c.Cookie(&quot;theme&quot;)
+		theme, _ := themeui.Find(name)
+		var out bytes.Buffer
+		err := page.Execute(&amp;out, gin.H{
+			&quot;Themes&quot;: themeui.Themes,
+			&quot;Theme&quot;:  theme,
+			&quot;Product&quot;: componentui.Product{
+				Name:       &quot;Green Tea&quot;,
+				Price:      &quot;$4.50&quot;,
+				Href:       &quot;#tea&quot;,
+				Action:     &quot;add&quot;,
+				ActionText: &quot;Add to cart&quot;,
+				Value:      &quot;tea-1&quot;,
+			},
+		})
+		if err != nil {
+			c.String(http.StatusInternalServerError, err.Error())
+			return
+		}
+		c.Data(http.StatusOK, &quot;text/html; charset=utf-8&quot;, out.Bytes())
+	})
+	check(r.Run(&quot;127.0.0.1:8172&quot;))
+}
+</pre></div>
+    <div class="code-wrap hidden" data-pane="second"><pre id="code-second">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;component-ui example&lt;/title&gt;
+&lt;style&gt;
+{{componentCSS}}
+body{margin:0;padding:1rem;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+main{max-width:56rem;margin:auto;display:grid;gap:1rem}
+.bar{display:flex;justify-content:flex-end}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+select{font:inherit;padding:.3rem .6rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;label&gt;Theme &lt;select onchange=&quot;location=&#x27;/?theme=&#x27;+this.value&quot;&gt;&lt;option value=&quot;&quot;&gt;Default&lt;/option&gt;{{range .Themes}}&lt;option value=&quot;{{.Name}}&quot; {{if eq .Name $.Theme.Name}}selected{{end}}&gt;{{.Name}}&lt;/option&gt;{{end}}&lt;/select&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;h1&gt;component-ui&lt;/h1&gt;
+&lt;p&gt;HTML template helpers styled by &lt;code&gt;theme-ui&lt;/code&gt; variables.&lt;/p&gt;
+
+&lt;div class=&quot;row&quot;&gt;
+  {{button &quot;Default&quot;}}
+  {{button &quot;Save&quot; &quot;primary&quot;}}
+  {{button &quot;Delete&quot; &quot;bad&quot;}}
+  {{buttonLink &quot;Link button&quot; &quot;#top&quot; &quot;primary&quot;}}
+  {{badge &quot;New&quot;}}
+  {{badge &quot;Paid&quot; &quot;good&quot;}}
+  {{badge &quot;Pending&quot; &quot;warn&quot;}}
+  {{badge &quot;Failed&quot; &quot;bad&quot;}}
+&lt;/div&gt;
+
+{{message &quot;Settings saved.&quot; &quot;good&quot;}}
+{{message &quot;Check your input.&quot; &quot;warn&quot;}}
+
+{{steps &quot;Cart | Choose items&quot; &quot;Pay | Confirm total&quot; &quot;Done | Receipt sent&quot;}}
+
+&lt;div class=&quot;grid&quot;&gt;
+  {{field &quot;Email&quot; &quot;email&quot; &quot;email&quot;}}
+  {{select &quot;Role&quot; &quot;role&quot; &quot;User&quot; &quot;Admin&quot;}}
+&lt;/div&gt;
+
+&lt;div class=&quot;grid&quot;&gt;
+  {{card &quot;Summary&quot; &quot;Reusable HTML components for Go templates.&quot;}}
+  {{productCard .Product}}
+  {{menu &quot;Navigation&quot; &quot;/orders&quot; &quot;Overview | /&quot; &quot;Orders | /orders&quot; &quot;Settings | /settings&quot;}}
+&lt;/div&gt;
+
+{{panel &quot;Orders&quot; (table &quot;Order | Item | Total&quot; &quot;#101 | Green Tea | $4.50&quot; &quot;#102 | Coffee | $3.00&quot;)}}
+{{fold &quot;Code example&quot; (code &quot;tmpl.Funcs(componentui.Funcs())&quot;)}}
+{{hive &quot;Architecture&quot; &quot;Login | Shop&quot; &quot;Files | *Component UI | Pay&quot; &quot;Notify | Jobs&quot;}}
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+  </section>
+</main>
+<footer>
+  <span>Nz Dev · component-ui example</span>
+  <a href="/example/">All 77 examples</a>
+  <a href="https://github.com/SORNISITH/component-ui">GitHub</a>
+</footer>
+<script src="/example/app.js" defer></script>
+</body>
+</html>
