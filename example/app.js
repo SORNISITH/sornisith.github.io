@@ -22,6 +22,76 @@
     }
   }
 
+  function mountAuthPreview(doc) {
+    const view = doc.getElementById("view");
+    if (!view || view.dataset.staticAuthBound) return;
+    view.dataset.staticAuthBound = "true";
+    const users = [{ email: "demo@example.com", username: "demo", password: "demo-Passw0rd!" }];
+    let signedIn = null;
+    let resetLink = "";
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+    function render(route) {
+      let title, content;
+      if (route === "/register") {
+        title = "Register";
+        content = `<form data-auth-action="register"><label>Email<input name="email" type="email" required></label><label>Username<input name="username" required></label><label>Password<input name="password" type="password" minlength="8" required></label><button class="primary">Create account</button></form>`;
+      } else if (route === "/forget") {
+        title = "Forget password";
+        content = `<form data-auth-action="forget"><label>Email<input name="email" type="email" value="demo@example.com" required></label><button class="primary">Create reset link</button></form>`;
+      } else if (route === "/account") {
+        title = "Account";
+        content = signedIn ? `<p>Signed in as <strong>${escapeHTML(signedIn.username)}</strong></p><dl><dt>Email</dt><dd>${escapeHTML(signedIn.email)}</dd><dt>Account</dt><dd>In-memory demo account</dd></dl><button type="button" data-sign-out>Sign out</button>` : `<p>You are signed out. Use the demo credentials to open the account page.</p><button type="button" class="primary" data-demo-login>Sign in as demo</button>`;
+      } else if (route === "/api/me") {
+        title = "GET /api/me";
+        const result = signedIn ? { id: "demo", email: signedIn.email, username: signedIn.username } : { error: "authentication required" };
+        content = `<p>HTTP ${signedIn ? "200 OK" : "401 Unauthorized"}</p><pre>${escapeHTML(JSON.stringify(result, null, 2))}</pre>`;
+      } else {
+        route = "/login";
+        title = "Login";
+        content = `<form data-auth-action="login"><label>Email<input name="email" type="email" value="demo@example.com" required></label><label>Password<input name="password" type="password" value="demo-Passw0rd!" required></label><button class="primary">Login</button></form><p class="hint">Demo account: demo@example.com / demo-Passw0rd!</p>`;
+      }
+      view.srcdoc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>${themeCSS(current)}*,*::before,*::after{box-sizing:border-box}html,body{margin:0;min-width:0;max-width:100%;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}main{max-width:42rem;margin:0 auto;padding:1rem}h2{margin:0 0 .25rem;font-size:1.25rem}.hint,.note{color:var(--nz-muted,#666);font-size:.9rem}form,.card{display:grid;gap:.75rem;padding:1rem;background:var(--nz-panel,#fff);border:1px solid var(--nz-line,#ccc)}label{display:grid;gap:.25rem}input,button{max-width:100%;font:inherit;padding:.45rem .65rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222)}button{width:max-content;cursor:pointer}.primary{background:var(--nz-primary,#1f5fa8);border-color:var(--nz-primary,#1f5fa8);color:var(--nz-on-primary,#fff)}pre{max-width:100%;overflow:auto;padding:1rem;background:var(--nz-nav,#1f2d3d);color:var(--nz-on-nav,#fff);white-space:pre-wrap;overflow-wrap:anywhere}dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.5rem 1rem}dd{margin:0;overflow-wrap:anywhere}#notice{min-height:1.5em;color:var(--nz-good,#176b32)}</style></head><body><main><h2>${title}</h2><p class="note">Static simulation · changes stay in this preview</p>${content}<p id="notice" role="status" aria-live="polite"></p></main></body></html>`;
+    }
+
+    function bindPage() {
+      const page = view.contentDocument;
+      if (!page) return;
+      applyThemeToDoc(page, current);
+      const form = page.querySelector("form[data-auth-action]");
+      if (form) form.addEventListener("submit", event => {
+        event.preventDefault();
+        const values = new FormData(form);
+        const email = String(values.get("email") || "").trim();
+        const notice = page.getElementById("notice");
+        if (form.dataset.authAction === "login") {
+          const user = users.find(u => u.email === email && u.password === values.get("password"));
+          signedIn = user || null;
+          notice.textContent = user ? `Signed in as ${user.email}. Open Account or Check /api/me.` : "Email or password is incorrect.";
+        } else if (form.dataset.authAction === "register") {
+          if (users.some(u => u.email === email)) { notice.textContent = "That email already has a demo account."; return; }
+          users.push({ email, username: String(values.get("username") || "demo"), password: String(values.get("password") || "") });
+          notice.textContent = `Created ${email} in the in-memory preview. Sign in to continue.`;
+        } else {
+          resetLink = users.some(u => u.email === email) ? "/reset/demo-preview-token" : "";
+          notice.textContent = resetLink ? `Demo reset link: ${resetLink}` : "If the account exists, a reset link was created.";
+        }
+      });
+      page.querySelector("[data-demo-login]")?.addEventListener("click", () => { signedIn = users[0]; render("/account"); });
+      page.querySelector("[data-sign-out]")?.addEventListener("click", () => { signedIn = null; render("/account"); });
+    }
+
+    view.addEventListener("load", bindPage);
+    const routes = { "Login": "/login", "Register": "/register", "Forget": "/forget", "Account": "/account", "Check /api/me": "/api/me" };
+    doc.querySelectorAll(".nav button").forEach(button => {
+      const route = routes[button.textContent.trim()];
+      if (!route) return;
+      button.type = "button";
+      button.addEventListener("click", event => { event.preventDefault(); render(route); });
+    });
+    render("/login");
+  }
+
   const sel = document.getElementById("theme-select");
   const frame = document.getElementById("preview");
   let current = localStorage.getItem("nz-example-theme") || "default";
@@ -31,7 +101,11 @@
     current = name || "default";
     localStorage.setItem("nz-example-theme", current);
     if (sel) sel.value = current;
-    if (frame && frame.contentDocument) applyThemeToDoc(frame.contentDocument, current);
+    if (frame && frame.contentDocument) {
+      applyThemeToDoc(frame.contentDocument, current);
+      const view = frame.contentDocument.getElementById("view");
+      if (view && view.contentDocument) applyThemeToDoc(view.contentDocument, current);
+    }
   }
 
   if (sel) {
@@ -42,6 +116,7 @@
       const doc = frame.contentDocument;
       if (!doc) return;
       applyThemeToDoc(doc, current);
+      if (frame.title === "auth-api preview") mountAuthPreview(doc);
       doc.querySelectorAll("select").forEach(s => {
         if (Array.from(s.options).some(o => o.value === "nord")) {
           s.addEventListener("change", () => setTheme(s.value || "default"));
