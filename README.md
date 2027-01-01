@@ -12,6 +12,8 @@ The page at https://sornisith.github.io/: links, modules and app templates. Ever
 | `robots.txt` | the sitemaps of all sites under this address |
 | `check.sh` | names modules that `index.html` does not have, and links that do not open |
 | `google6c828f04295c3235.html` | shows Google who owns the site, do not delete |
+| `example/`, `example-sw.js` | module examples: the real Go programs as WebAssembly (`NAME/go.wasm.gz`), run by `go.js` in the tab of the visitor |
+| `example/style.css` | style of the examples; `make page-example` in the main repo copies it into every page and builds every `go.wasm.gz` |
 | `share.png` | picture for links in chats, 1200 x 630 |
 
 ```bash

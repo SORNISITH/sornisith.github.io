@@ -5,7 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>staff-ui example — NZ GO MODULE</title>
 <meta name="description" content="A separate area for the staff of a Gin app: a menu with a red top, a first page that shows each person the state of their own work, and a page to manage staff and roles. It also puts the menu on the staff pages of your other modules and keeps everybody else out. It works with `auth-api` and `auth-perm`.">
-<link rel="stylesheet" href="/example/style.css" fetchpriority="high">
+<style id="site">
+*{box-sizing:border-box}
+:root{color-scheme:light;--nav:#1f2d3d;--orange:#f47230;--ink:#1c2733;--muted:#566270;--line:#d5d9de;--soft:#f3f6fa;--link:#1f5fa8}
+body{margin:0;background:#fff;color:var(--ink);font:400 1rem/1.55 Iosevka,"Iosevka Term",ui-monospace,Menlo,Consolas,"Noto Sans Khmer",monospace}
+a{color:var(--link);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+header,main,footer{padding-inline:max(1.25rem,50vw - 40rem)}
+header{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;min-height:4.2rem;padding-block:.6rem;background:#e6effb;border-bottom:3px solid var(--orange)}
+header a{color:var(--ink);text-decoration:none;font-weight:600}
+header a:hover{text-decoration:underline}
+.brand{margin-right:auto;font-size:1.15rem;font-weight:700}
+.brand b{color:#a83a05}
+main{padding-block:2rem 3.5rem;display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+main>*{min-width:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;padding-bottom:1.25rem;border-bottom:1px solid var(--line)}
+.head h1{margin:0;font-size:clamp(1.6rem,3.5vw,2.3rem);color:var(--nav);line-height:1.15}
+.head p{margin:.45rem 0 0;color:var(--muted);max-width:48rem}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .85rem;font:inherit;font-size:.9rem;font-weight:700;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #b9c3cf;cursor:pointer}
+.btn:hover{background:#e6ecf3}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#14202c}
+.btn.primary:hover{background:#ff8a4c}
+.panel{min-width:0;max-width:100%;border:1px solid var(--line);background:#fff}
+.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding:.65rem 1rem;background:var(--soft);border-bottom:1px solid var(--line);font-weight:700}
+.panel-head>*{min-width:0;max-width:100%}
+.panel-head .note{font-weight:400;font-size:.88rem;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;max-width:100%;font-weight:400;font-size:.9rem}
+select,input[type=search]{max-width:100%;font:inherit;padding:.35rem .6rem;border:1px solid #b9c3cf;background:#fff;color:var(--ink)}
+iframe.preview{display:block;width:100%;max-width:100%;min-width:0;height:520px;border:0;background:#f2f2f2}
+.go-log{max-height:9rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
+.code-wrap{position:relative;min-width:0;max-width:100%}
+pre{max-width:100%;margin:0;padding:1rem;overflow-x:auto;background:var(--nav);color:#dfe7f0;font:inherit;font-size:.88rem;line-height:1.45;tab-size:2}
+.copy-btn{padding:.25rem .6rem;font:inherit;font-size:.8rem;font-weight:700;color:var(--ink);background:#fff;border:1px solid #b9c3cf;cursor:pointer}
+.copy-btn:hover{background:#e6ecf3}
+.grid{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr))}
+.card{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:.45rem;padding:.9rem 1rem;border:1px solid var(--line);background:#fff;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--orange);background:var(--soft)}
+.card strong{color:var(--link);font-size:1.02rem}
+.card span{overflow-wrap:anywhere;color:var(--muted);font-size:.88rem}
+.card small{color:#7a8694;font-size:.8rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.toolbar input[type=search]{flex:1;min-width:min(14rem,100%)}
+.tabs{display:flex;flex-wrap:wrap;gap:.25rem}
+.tab{padding:.35rem .75rem;font:inherit;font-size:.88rem;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;font-weight:700}
+.tab.active{background:#fff;color:var(--ink);border-color:var(--line)}
+.hidden{display:none!important}
+footer{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;padding-block:1.5rem;color:#dfe7f0;background:var(--nav);font-size:.92rem}
+footer a{color:#fff}
+footer>span{margin-right:auto}
+</style>
 </head>
 <body>
 <header>
