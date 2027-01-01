@@ -122,6 +122,7 @@
           s.addEventListener("change", () => setTheme(s.value || "default"));
         }
       });
+      if (frame.hasAttribute("src")) return; // a demo that works
       doc.querySelectorAll("form").forEach(f => {
         f.addEventListener("submit", ev => {
           ev.preventDefault();

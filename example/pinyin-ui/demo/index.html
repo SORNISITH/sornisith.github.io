@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汉语拼音字母表 · Chinese Pinyin</title>
+<style>:where(.nz-button,.nz-field,.nz-card,.nz-product,.nz-badge,.nz-message,.nz-table,.nz-panel,.nz-code,.nz-fold,.nz-steps,.nz-menu,.nz-hive){--c-panel:var(--panel,var(--nz-panel,#fff));--c-head:var(--head,var(--nz-head,#e9e9e9));--c-line:var(--line,var(--nz-line,#c8c8c8));--c-text:var(--text,var(--nz-text,#222));--c-muted:var(--muted,var(--nz-muted,#636363));--c-primary:var(--primary,var(--nz-primary,#1f5fa8));--c-on:var(--on,var(--nz-on-primary,#fff));--c-look:var(--c-primary);box-sizing:border-box}
+:is(.nz-button,.nz-field,.nz-card,.nz-product,.nz-badge,.nz-message,.nz-table).good{--c-look:var(--good,var(--nz-good,#1a7f37))}:is(.nz-button,.nz-field,.nz-card,.nz-product,.nz-badge,.nz-message,.nz-table).bad{--c-look:var(--bad,var(--nz-bad,#c0392b))}:is(.nz-button,.nz-field,.nz-card,.nz-product,.nz-badge,.nz-message,.nz-table).warn{--c-look:var(--warn,var(--nz-warn,#8a5a00))}
+.nz-button{display:inline-block;width:fit-content;padding:9px 18px;font:inherit;font-weight:600;line-height:1.4;text-align:center;text-decoration:none;cursor:pointer;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0);box-shadow:var(--nz-shadow,none)}
+.nz-button:hover{border-color:var(--c-look)}.nz-button.bad{color:var(--c-look);border-color:var(--c-look)}
+.nz-button.primary{color:var(--c-on);background:var(--c-primary);border-color:var(--c-primary)}.nz-button.primary:hover{filter:brightness(1.08)}.nz-button:disabled{opacity:.55;cursor:default}
+.nz-field{display:grid;align-content:start;gap:5px;font-size:14px;font-weight:600;color:var(--c-text)}
+.nz-field input,.nz-field select,.nz-field textarea{box-sizing:border-box;width:100%;padding:9px 12px;font:inherit;font-size:16px;font-weight:400;color:var(--c-text);background:var(--c-panel);border:1px solid color-mix(in srgb,var(--c-text) 45%,var(--c-panel));border-radius:var(--nz-round,0)}
+.nz-button:focus-visible,.nz-field :focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.nz-card{display:grid;gap:8px;padding:16px;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0);box-shadow:var(--nz-shadow,none)}
+.nz-card h3,.nz-card p{margin:0;overflow-wrap:break-word}.nz-card h3{font-size:18px;line-height:1.25}.nz-card p{color:var(--c-muted)}
+.nz-product{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0);box-shadow:var(--nz-shadow,none)}
+.nz-product .picture{position:relative;aspect-ratio:1;margin-bottom:4px;overflow:hidden;background:var(--c-head)}.nz-product img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.nz-product .hover{opacity:0;transition:opacity .2s}
+.nz-product h3,.nz-product p{margin:0;overflow-wrap:break-word}.nz-product h3{font-size:16px;line-height:1.3}.nz-product h3 a{color:inherit;text-decoration:none}.nz-product h3 a::after{content:"";position:absolute;inset:0;z-index:1}.nz-product h3 a:focus-visible{outline:0}.nz-product h3 a:focus-visible::after{outline:2px solid var(--c-primary);outline-offset:2px}
+.nz-product .nz-button{position:relative;z-index:2;width:100%;margin-top:auto}
+@media(hover:hover){.nz-product:hover .hover{opacity:1}.nz-product:hover h3 a{text-decoration:underline}}@media(prefers-reduced-motion:reduce){.nz-product .hover{transition:none}}
+.nz-badge{display:inline-block;width:fit-content;padding:3px 11px;font-size:13px;font-weight:600;color:var(--c-look);background:color-mix(in srgb,var(--c-look) 13%,var(--c-panel));border-radius:var(--nz-round,0)}
+.nz-message{margin:0;padding:10px 14px;color:var(--c-text);background:color-mix(in srgb,var(--c-look) 9%,var(--c-panel));border:0 solid var(--c-look);border-inline-start-width:4px;border-radius:var(--nz-round,0)}
+.nz-scroll{overflow-x:auto}.nz-table{width:100%;border-collapse:collapse;font-size:15px;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line))}
+.nz-table th,.nz-table td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--c-line)}.nz-table th{font-weight:600;color:var(--c-muted);background:var(--c-head)}
+.nz-panel{min-width:0;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0);box-shadow:var(--nz-shadow,none)}.nz-panel>h2{margin:0;padding:8px 14px;font-size:16px;line-height:1.4;background:var(--c-head);border-bottom:1px solid var(--c-line)}.nz-panel>div{padding:14px;overflow-x:auto}
+.nz-code{margin:0;padding:12px 14px;overflow-x:auto;font:14px/1.6 var(--nz-mono,Iosevka,ui-monospace,Menlo,Consolas,monospace);tab-size:4;color:var(--c-text);background:color-mix(in srgb,var(--c-text) 4%,var(--c-panel));border:1px solid var(--c-line);border-inline-start:4px solid var(--c-primary);border-radius:var(--nz-round,0)}
+.nz-fold{color:var(--c-text);border-bottom:1px solid var(--c-line)}.nz-fold>summary{padding:12px 0;font-weight:600;cursor:pointer}.nz-fold>summary:hover{color:var(--c-primary)}.nz-fold>div{padding-bottom:14px}
+.nz-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:16px;margin:0;padding:0;list-style:none;color:var(--c-text)}.nz-steps li{padding:12px 14px;background:var(--c-panel);border:1px solid var(--c-line);border-top:5px solid var(--c-primary);border-radius:var(--nz-round,0)}.nz-steps b{display:block}.nz-steps span{color:var(--c-muted)}
+.nz-menu{color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0)}.nz-menu a{display:block;padding:9px 14px;color:inherit;text-decoration:none;overflow-wrap:anywhere;border-inline-start:3px solid transparent}.nz-menu a:hover{background:color-mix(in srgb,var(--c-primary) 8%,var(--c-panel))}.nz-menu a[aria-current]{font-weight:600;color:var(--c-primary);border-color:var(--c-primary);background:color-mix(in srgb,var(--c-primary) 8%,var(--c-panel))}
+.nz-code:focus-visible,.nz-fold>summary:focus-visible,.nz-menu a:focus-visible{outline:2px solid var(--c-primary);outline-offset:-2px}
+.nz-hive{display:block;width:100%;max-width:36rem;margin:auto}.nz-hive path{fill:color-mix(in srgb,var(--c-cell) 14%,var(--c-panel));stroke:color-mix(in srgb,var(--c-cell) 65%,var(--c-panel));stroke-width:2}.nz-hive text{font-size:16px;font-weight:600;text-anchor:middle;dominant-baseline:central;fill:var(--c-text)}
+.nz-hive .row0{--c-cell:#1f9484}.nz-hive .row1{--c-cell:#3d7bc8}.nz-hive .row2{--c-cell:#64748a}.nz-hive .row3{--c-cell:#c79a1e}.nz-hive .yours path{fill:#f47230;stroke:#f47230}.nz-hive .yours text{fill:#14202c}
+</style>
+<link rel="stylesheet" href="/example/pinyin-ui/demo/web/page.css">
+
+</head>
+<body>
+<main class="pinyin-wrap">
+  <header class="panel" id="header" part="header">
+    <div class="panel-head">
+      <h1>汉语拼音字母表</h1>
+      <span class="badge" id="voice-status">Ready</span>
+    </div>
+    <div class="controls" part="controls">
+      <div class="control-group">
+        <span class="control-label">Voice</span>
+        <div class="btn-row" id="voice-buttons" role="group" aria-label="Voice type">
+          <button type="button" class="btn active" data-voice="boy">男童 · ក្មេងប្រុស</button>
+          <button type="button" class="btn" data-voice="girl">女童 · ក្មេងស្រី</button>
+          <button type="button" class="btn" data-voice="woman">女声 · ស្ត្រី</button>
+          <button type="button" class="btn" data-voice="man">男声 · បុរស</button>
+          <button type="button" class="btn" data-voice="elder_man">老先生 · លោកតា</button>
+          <button type="button" class="btn" data-voice="elder_woman">老奶奶 · លោកយាយ</button>
+          <button type="button" class="btn" data-voice="opera">戏腔 · បុរាណ</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <label class="control-item">
+          <span class="control-label">Accent</span>
+          <select id="accent-select" class="input">
+            <option value="zh-CN">普通话 · ចិនកុកងឺ (សាមញ្ញ)</option>
+            <option value="zh-TW">國語 · ចិនកុកងឺ (បុរាណ)</option>
+          </select>
+        </label>
+
+        <div class="control-item">
+          <span class="control-label">Tone</span>
+          <div class="btn-row" id="tone-buttons" role="group" aria-label="Tone">
+            <button type="button" class="btn active" data-tone="0">原声</button>
+            <button type="button" class="btn" data-tone="1">一声 ˉ</button>
+            <button type="button" class="btn" data-tone="2">二声 ˊ</button>
+            <button type="button" class="btn" data-tone="3">三声 ˇ</button>
+            <button type="button" class="btn" data-tone="4">四声 ˋ</button>
+          </div>
+        </div>
+
+        <label class="control-item">
+          <span class="control-label">Speed <strong id="speed-val">1.0x</strong></span>
+          <input type="range" id="speed-range" min="0.6" max="1.4" step="0.1" value="1.0">
+        </label>
+
+        <label class="control-item">
+          <span class="control-label">Script</span>
+          <select id="script-select" class="input">
+            <option value="trad">繁體字 (Traditional)</option>
+            <option value="simp">简体字 (Simplified)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="now-playing" id="now-playing" part="now-playing">
+        <span id="now-text">Click any Pinyin tile to hear pronunciation</span>
+        <button type="button" class="btn" id="stop-btn" hidden>Stop</button>
+      </div>
+    </div>
+  </header>
+
+  
+  <section class="panel" id="initials" part="initials">
+    <div class="panel-head">
+      <div>
+        <h2>一、声母 (23个)</h2>
+        <span class="muted">Initials · 翘舌音 (zh ch sh r) · 平舌音 (z c s)</span>
+      </div>
+      <button type="button" class="btn play-section-btn" data-section="initials">Play All</button>
+    </div>
+    
+    <div class="group-legend">
+      <span class="legend-item retroflex">翘舌音声母: zh · ch · sh · r</span>
+      <span class="legend-item flat">平舌音声母: z · c · s</span>
+    </div>
+    
+    <div class="pinyin-grid">
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="b"
+        data-hanzi="播"
+        data-trad="播"
+        aria-label="b 播">
+        <span class="py-text">b</span>
+        <span class="hz-text" data-simp="播" data-trad="播">播</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="p"
+        data-hanzi="泼"
+        data-trad="潑"
+        aria-label="p 潑">
+        <span class="py-text">p</span>
+        <span class="hz-text" data-simp="泼" data-trad="潑">潑</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="m"
+        data-hanzi="摸"
+        data-trad="摸"
+        aria-label="m 摸">
+        <span class="py-text">m</span>
+        <span class="hz-text" data-simp="摸" data-trad="摸">摸</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="f"
+        data-hanzi="佛"
+        data-trad="佛"
+        aria-label="f 佛">
+        <span class="py-text">f</span>
+        <span class="hz-text" data-simp="佛" data-trad="佛">佛</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="d"
+        data-hanzi="得"
+        data-trad="得"
+        aria-label="d 得">
+        <span class="py-text">d</span>
+        <span class="hz-text" data-simp="得" data-trad="得">得</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="t"
+        data-hanzi="特"
+        data-trad="特"
+        aria-label="t 特">
+        <span class="py-text">t</span>
+        <span class="hz-text" data-simp="特" data-trad="特">特</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="n"
+        data-hanzi="呢"
+        data-trad="呢"
+        aria-label="n 呢">
+        <span class="py-text">n</span>
+        <span class="hz-text" data-simp="呢" data-trad="呢">呢</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="l"
+        data-hanzi="了"
+        data-trad="了"
+        aria-label="l 了">
+        <span class="py-text">l</span>
+        <span class="hz-text" data-simp="了" data-trad="了">了</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="g"
+        data-hanzi="哥"
+        data-trad="哥"
+        aria-label="g 哥">
+        <span class="py-text">g</span>
+        <span class="hz-text" data-simp="哥" data-trad="哥">哥</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="k"
+        data-hanzi="颗"
+        data-trad="顆"
+        aria-label="k 顆">
+        <span class="py-text">k</span>
+        <span class="hz-text" data-simp="颗" data-trad="顆">顆</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="h"
+        data-hanzi="喝"
+        data-trad="喝"
+        aria-label="h 喝">
+        <span class="py-text">h</span>
+        <span class="hz-text" data-simp="喝" data-trad="喝">喝</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="j"
+        data-hanzi="鸡"
+        data-trad="雞"
+        aria-label="j 雞">
+        <span class="py-text">j</span>
+        <span class="hz-text" data-simp="鸡" data-trad="雞">雞</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="q"
+        data-hanzi="期"
+        data-trad="期"
+        aria-label="q 期">
+        <span class="py-text">q</span>
+        <span class="hz-text" data-simp="期" data-trad="期">期</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="x"
+        data-hanzi="西"
+        data-trad="西"
+        aria-label="x 西">
+        <span class="py-text">x</span>
+        <span class="hz-text" data-simp="西" data-trad="西">西</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile group-retroflex"
+        data-pinyin="zh"
+        data-hanzi="只"
+        data-trad="隻"
+        aria-label="zh 隻">
+        <span class="py-text">zh</span>
+        <span class="hz-text" data-simp="只" data-trad="隻">隻</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile group-retroflex"
+        data-pinyin="ch"
+        data-hanzi="吃"
+        data-trad="吃"
+        aria-label="ch 吃">
+        <span class="py-text">ch</span>
+        <span class="hz-text" data-simp="吃" data-trad="吃">吃</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile group-retroflex"
+        data-pinyin="sh"
+        data-hanzi="师"
+        data-trad="師"
+        aria-label="sh 師">
+        <span class="py-text">sh</span>
+        <span class="hz-text" data-simp="师" data-trad="師">師</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile group-retroflex"
+        data-pinyin="r"
+        data-hanzi="日"
+        data-trad="日"
+        aria-label="r 日">
+        <span class="py-text">r</span>
+        <span class="hz-text" data-simp="日" data-trad="日">日</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile group-flat"
+        data-pinyin="z"
+        data-hanzi="字"
+        data-trad="字"
+        aria-label="z 字">
+        <span class="py-text">z</span>
+        <span class="hz-text" data-simp="字" data-trad="字">字</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile group-flat"
+        data-pinyin="c"
+        data-hanzi="刺"
+        data-trad="刺"
+        aria-label="c 刺">
+        <span class="py-text">c</span>
+        <span class="hz-text" data-simp="刺" data-trad="刺">刺</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile group-flat"
+        data-pinyin="s"
+        data-hanzi="丝"
+        data-trad="絲"
+        aria-label="s 絲">
+        <span class="py-text">s</span>
+        <span class="hz-text" data-simp="丝" data-trad="絲">絲</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="y"
+        data-hanzi="医"
+        data-trad="醫"
+        aria-label="y 醫">
+        <span class="py-text">y</span>
+        <span class="hz-text" data-simp="医" data-trad="醫">醫</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="w"
+        data-hanzi="屋"
+        data-trad="屋"
+        aria-label="w 屋">
+        <span class="py-text">w</span>
+        <span class="hz-text" data-simp="屋" data-trad="屋">屋</span>
+      </button>
+      
+    </div>
+  </section>
+  
+  <section class="panel" id="finals-single" part="finals-single">
+    <div class="panel-head">
+      <div>
+        <h2>二、韵母 · 单韵母 (6个)</h2>
+        <span class="muted">Simple Finals</span>
+      </div>
+      <button type="button" class="btn play-section-btn" data-section="finals-single">Play All</button>
+    </div>
+    
+    <div class="pinyin-grid">
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="a"
+        data-hanzi="啊"
+        data-trad="啊"
+        aria-label="a 啊">
+        <span class="py-text">a</span>
+        <span class="hz-text" data-simp="啊" data-trad="啊">啊</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="o"
+        data-hanzi="哦"
+        data-trad="哦"
+        aria-label="o 哦">
+        <span class="py-text">o</span>
+        <span class="hz-text" data-simp="哦" data-trad="哦">哦</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="e"
+        data-hanzi="鹅"
+        data-trad="鵝"
+        aria-label="e 鵝">
+        <span class="py-text">e</span>
+        <span class="hz-text" data-simp="鹅" data-trad="鵝">鵝</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="i"
+        data-hanzi="衣"
+        data-trad="衣"
+        aria-label="i 衣">
+        <span class="py-text">i</span>
+        <span class="hz-text" data-simp="衣" data-trad="衣">衣</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="u"
+        data-hanzi="乌"
+        data-trad="烏"
+        aria-label="u 烏">
+        <span class="py-text">u</span>
+        <span class="hz-text" data-simp="乌" data-trad="烏">烏</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ü"
+        data-hanzi="鱼"
+        data-trad="魚"
+        aria-label="ü 魚">
+        <span class="py-text">ü</span>
+        <span class="hz-text" data-simp="鱼" data-trad="魚">魚</span>
+      </button>
+      
+    </div>
+  </section>
+  
+  <section class="panel" id="finals-compound" part="finals-compound">
+    <div class="panel-head">
+      <div>
+        <h2>复韵母 (8个) &amp; 特殊韵母 (1个)</h2>
+        <span class="muted">Compound Finals &amp; Special Final (er)</span>
+      </div>
+      <button type="button" class="btn play-section-btn" data-section="finals-compound">Play All</button>
+    </div>
+    
+    <div class="pinyin-grid">
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ai"
+        data-hanzi="唉"
+        data-trad="唉"
+        aria-label="ai 唉">
+        <span class="py-text">ai</span>
+        <span class="hz-text" data-simp="唉" data-trad="唉">唉</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ei"
+        data-hanzi="诶"
+        data-trad="誒"
+        aria-label="ei 誒">
+        <span class="py-text">ei</span>
+        <span class="hz-text" data-simp="诶" data-trad="誒">誒</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ui"
+        data-hanzi="围"
+        data-trad="圍"
+        aria-label="ui 圍">
+        <span class="py-text">ui</span>
+        <span class="hz-text" data-simp="围" data-trad="圍">圍</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ao"
+        data-hanzi="奥"
+        data-trad="奧"
+        aria-label="ao 奧">
+        <span class="py-text">ao</span>
+        <span class="hz-text" data-simp="奥" data-trad="奧">奧</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ou"
+        data-hanzi="欧"
+        data-trad="歐"
+        aria-label="ou 歐">
+        <span class="py-text">ou</span>
+        <span class="hz-text" data-simp="欧" data-trad="歐">歐</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="iu"
+        data-hanzi="油"
+        data-trad="油"
+        aria-label="iu 油">
+        <span class="py-text">iu</span>
+        <span class="hz-text" data-simp="油" data-trad="油">油</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ie"
+        data-hanzi="椰"
+        data-trad="椰"
+        aria-label="ie 椰">
+        <span class="py-text">ie</span>
+        <span class="hz-text" data-simp="椰" data-trad="椰">椰</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="üe"
+        data-hanzi="月"
+        data-trad="月"
+        aria-label="üe 月">
+        <span class="py-text">üe</span>
+        <span class="hz-text" data-simp="月" data-trad="月">月</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile group-special"
+        data-pinyin="er"
+        data-hanzi="儿"
+        data-trad="兒"
+        aria-label="er 兒">
+        <span class="py-text">er</span>
+        <span class="hz-text" data-simp="儿" data-trad="兒">兒</span>
+      </button>
+      
+    </div>
+  </section>
+  
+  <section class="panel" id="finals-front-nasal" part="finals-front-nasal">
+    <div class="panel-head">
+      <div>
+        <h2>前鼻韵母 (5个)</h2>
+        <span class="muted">Front Nasal Finals</span>
+      </div>
+      <button type="button" class="btn play-section-btn" data-section="finals-front-nasal">Play All</button>
+    </div>
+    
+    <div class="pinyin-grid">
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="an"
+        data-hanzi="安"
+        data-trad="安"
+        aria-label="an 安">
+        <span class="py-text">an</span>
+        <span class="hz-text" data-simp="安" data-trad="安">安</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="en"
+        data-hanzi="嗯"
+        data-trad="嗯"
+        aria-label="en 嗯">
+        <span class="py-text">en</span>
+        <span class="hz-text" data-simp="嗯" data-trad="嗯">嗯</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="in"
+        data-hanzi="印"
+        data-trad="印"
+        aria-label="in 印">
+        <span class="py-text">in</span>
+        <span class="hz-text" data-simp="印" data-trad="印">印</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="un"
+        data-hanzi="蚊"
+        data-trad="蚊"
+        aria-label="un 蚊">
+        <span class="py-text">un</span>
+        <span class="hz-text" data-simp="蚊" data-trad="蚊">蚊</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ün"
+        data-hanzi="云"
+        data-trad="雲"
+        aria-label="ün 雲">
+        <span class="py-text">ün</span>
+        <span class="hz-text" data-simp="云" data-trad="雲">雲</span>
+      </button>
+      
+    </div>
+  </section>
+  
+  <section class="panel" id="finals-back-nasal" part="finals-back-nasal">
+    <div class="panel-head">
+      <div>
+        <h2>后鼻韵母 (4个)</h2>
+        <span class="muted">Back Nasal Finals</span>
+      </div>
+      <button type="button" class="btn play-section-btn" data-section="finals-back-nasal">Play All</button>
+    </div>
+    
+    <div class="pinyin-grid">
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ang"
+        data-hanzi="昂"
+        data-trad="昂"
+        aria-label="ang 昂">
+        <span class="py-text">ang</span>
+        <span class="hz-text" data-simp="昂" data-trad="昂">昂</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="eng"
+        data-hanzi="哼"
+        data-trad="哼"
+        aria-label="eng 哼">
+        <span class="py-text">eng</span>
+        <span class="hz-text" data-simp="哼" data-trad="哼">哼</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ing"
+        data-hanzi="鹰"
+        data-trad="鷹"
+        aria-label="ing 鷹">
+        <span class="py-text">ing</span>
+        <span class="hz-text" data-simp="鹰" data-trad="鷹">鷹</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ong"
+        data-hanzi="嗡"
+        data-trad="嗡"
+        aria-label="ong 嗡">
+        <span class="py-text">ong</span>
+        <span class="hz-text" data-simp="嗡" data-trad="嗡">嗡</span>
+      </button>
+      
+    </div>
+  </section>
+  
+  <section class="panel" id="whole" part="whole">
+    <div class="panel-head">
+      <div>
+        <h2>三、整体认读音节 (16个)</h2>
+        <span class="muted">Whole Syllables</span>
+      </div>
+      <button type="button" class="btn play-section-btn" data-section="whole">Play All</button>
+    </div>
+    
+    <div class="pinyin-grid">
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="zhi"
+        data-hanzi="蜘"
+        data-trad="蜘"
+        aria-label="zhi 蜘">
+        <span class="py-text">zhi</span>
+        <span class="hz-text" data-simp="蜘" data-trad="蜘">蜘</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="chi"
+        data-hanzi="吃"
+        data-trad="吃"
+        aria-label="chi 吃">
+        <span class="py-text">chi</span>
+        <span class="hz-text" data-simp="吃" data-trad="吃">吃</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="shi"
+        data-hanzi="狮"
+        data-trad="獅"
+        aria-label="shi 獅">
+        <span class="py-text">shi</span>
+        <span class="hz-text" data-simp="狮" data-trad="獅">獅</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ri"
+        data-hanzi="日"
+        data-trad="日"
+        aria-label="ri 日">
+        <span class="py-text">ri</span>
+        <span class="hz-text" data-simp="日" data-trad="日">日</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="zi"
+        data-hanzi="字"
+        data-trad="字"
+        aria-label="zi 字">
+        <span class="py-text">zi</span>
+        <span class="hz-text" data-simp="字" data-trad="字">字</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ci"
+        data-hanzi="刺"
+        data-trad="刺"
+        aria-label="ci 刺">
+        <span class="py-text">ci</span>
+        <span class="hz-text" data-simp="刺" data-trad="刺">刺</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="si"
+        data-hanzi="丝"
+        data-trad="絲"
+        aria-label="si 絲">
+        <span class="py-text">si</span>
+        <span class="hz-text" data-simp="丝" data-trad="絲">絲</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="yi"
+        data-hanzi="医"
+        data-trad="醫"
+        aria-label="yi 醫">
+        <span class="py-text">yi</span>
+        <span class="hz-text" data-simp="医" data-trad="醫">醫</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="wu"
+        data-hanzi="屋"
+        data-trad="屋"
+        aria-label="wu 屋">
+        <span class="py-text">wu</span>
+        <span class="hz-text" data-simp="屋" data-trad="屋">屋</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="yu"
+        data-hanzi="鱼"
+        data-trad="魚"
+        aria-label="yu 魚">
+        <span class="py-text">yu</span>
+        <span class="hz-text" data-simp="鱼" data-trad="魚">魚</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ye"
+        data-hanzi="椰"
+        data-trad="椰"
+        aria-label="ye 椰">
+        <span class="py-text">ye</span>
+        <span class="hz-text" data-simp="椰" data-trad="椰">椰</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="yue"
+        data-hanzi="月"
+        data-trad="月"
+        aria-label="yue 月">
+        <span class="py-text">yue</span>
+        <span class="hz-text" data-simp="月" data-trad="月">月</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="yuan"
+        data-hanzi="圆"
+        data-trad="圓"
+        aria-label="yuan 圓">
+        <span class="py-text">yuan</span>
+        <span class="hz-text" data-simp="圆" data-trad="圓">圓</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="yin"
+        data-hanzi="音"
+        data-trad="音"
+        aria-label="yin 音">
+        <span class="py-text">yin</span>
+        <span class="hz-text" data-simp="音" data-trad="音">音</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="yun"
+        data-hanzi="云"
+        data-trad="雲"
+        aria-label="yun 雲">
+        <span class="py-text">yun</span>
+        <span class="hz-text" data-simp="云" data-trad="雲">雲</span>
+      </button>
+      
+      <button type="button"
+        class="pinyin-tile"
+        data-pinyin="ying"
+        data-hanzi="鹰"
+        data-trad="鷹"
+        aria-label="ying 鷹">
+        <span class="py-text">ying</span>
+        <span class="hz-text" data-simp="鹰" data-trad="鷹">鷹</span>
+      </button>
+      
+    </div>
+  </section>
+  
+</main>
+<script src="/example/pinyin-ui/demo/web/page.js"></script>
+</body>
+</html>

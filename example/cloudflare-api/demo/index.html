@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cloudflare-api</title><style>body{margin:0;padding:1rem;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg);color:var(--nz-text)}pre{overflow:auto;padding:.7rem;border:1px solid var(--nz-line);background:var(--nz-panel)}a{color:var(--nz-primary)}</style></head><body><h1>What the example writes</h1><p>In <code>dist/public</code>: <a href="site/">the pages as files</a></p><h2>dist/wrangler.toml</h2><pre>name = &quot;my-site&quot;
+main = &quot;src/worker.js&quot;
+compatibility_date = &quot;2025-01-01&quot;
+
+[assets]
+directory = &quot;./public&quot;
+binding = &quot;ASSETS&quot;
+</pre><h2>dist/src/worker.js</h2><pre>const VOICE_PROFILES = [
+  { id: &quot;boy&quot;, label: &quot;Boy&quot;, zhLabel: &quot;男童&quot;, group: &quot;child&quot;, lang: &quot;zh-CN&quot;, pitch: 1.45, rate: 1.0 },
+  { id: &quot;girl&quot;, label: &quot;Girl&quot;, zhLabel: &quot;女童&quot;, group: &quot;child&quot;, lang: &quot;zh-CN&quot;, pitch: 1.65, rate: 1.02 },
+  { id: &quot;woman&quot;, label: &quot;Woman&quot;, zhLabel: &quot;女声&quot;, group: &quot;adult&quot;, lang: &quot;zh-CN&quot;, pitch: 1.18, rate: 0.95 },
+  { id: &quot;man&quot;, label: &quot;Man&quot;, zhLabel: &quot;男声&quot;, group: &quot;adult&quot;, lang: &quot;zh-CN&quot;, pitch: 0.82, rate: 0.92 },
+  { id: &quot;elder_man&quot;, label: &quot;Elder Man&quot;, zhLabel: &quot;老先生&quot;, group: &quot;traditional&quot;, lang: &quot;zh-TW&quot;, pitch: 0.68, rate: 0.80 },
+  { id: &quot;elder_woman&quot;, label: &quot;Elder Woman&quot;, zhLabel: &quot;老奶奶&quot;, group: &quot;traditional&quot;, lang: &quot;zh-TW&quot;, pitch: 1.02, rate: 0.82 }
+];
+
+function jsonResponse(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      &quot;content-type&quot;: &quot;application/json; charset=utf-8&quot;,
+      &quot;cache-control&quot;: &quot;no-store&quot;
+    }
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === &quot;/api/health&quot;) {
+      return jsonResponse({ ok: true, worker: &quot;my-site&quot; });
+    }
+    if (url.pathname === &quot;/api/voices&quot;) {
+      return jsonResponse({ ok: true, voices: VOICE_PROFILES });
+    }
+    if (url.pathname === &quot;/api/tts&quot;) {
+      const text = url.searchParams.get(&quot;text&quot;) || &quot;&quot;;
+      const voiceId = url.searchParams.get(&quot;voice&quot;) || &quot;woman&quot;;
+      const profile = VOICE_PROFILES.find((v) =&gt; v.id === voiceId) || VOICE_PROFILES[2];
+      if (!text) {
+        return jsonResponse({ ok: false, error: &quot;text is required&quot; }, 400);
+      }
+      if (env &amp;&amp; env.TTS_UPSTREAM_URL) {
+        const upstream = new URL(env.TTS_UPSTREAM_URL);
+        upstream.searchParams.set(&quot;text&quot;, text);
+        upstream.searchParams.set(&quot;voice&quot;, profile.id);
+        upstream.searchParams.set(&quot;lang&quot;, profile.lang);
+        return fetch(upstream.toString(), { headers: { &quot;user-agent&quot;: &quot;nz-cloudflare-worker&quot; } });
+      }
+      return jsonResponse({
+        ok: true,
+        mode: &quot;client-synthesis&quot;,
+        text,
+        profile
+      });
+    }
+    if (url.pathname === &quot;/api/ping&quot;) {
+      return jsonResponse({ pong: true });
+    }
+    if (env &amp;&amp; env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+    return new Response(&quot;Not Found&quot;, { status: 404 });
+  }
+};
+</pre></body></html>

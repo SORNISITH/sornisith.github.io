@@ -84,4 +84,7 @@
 <url><loc>https://sornisith.github.io/example/user-ui/</loc></url>
 <url><loc>https://sornisith.github.io/example/visit-api/</loc></url>
 <url><loc>https://sornisith.github.io/example/webhook-api/</loc></url>
+<url><loc>https://sornisith.github.io/example/cloudflare-api/</loc></url>
+<url><loc>https://sornisith.github.io/example/pinyin-ui/</loc></url>
+<url><loc>https://sornisith.github.io/example/wasm-api/</loc></url>
 </urlset>
